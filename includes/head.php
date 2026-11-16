@@ -176,6 +176,24 @@ $site_secondary_rgb = hex_to_rgb_triplet($site_secondary_hex);
     .dark .text-navy { color: var(--theme-secondary) !important; }
     .gold-gradient-bg.text-navy, .dark .gold-gradient-bg.text-navy, .bg-gold.text-navy { color: var(--theme-on-secondary) !important; }
     .swal2-styled.swal2-confirm { background-color: var(--theme-primary) !important; }
+
+    /* Dark-mode safety net: many module pages use fixed light utilities (bg-white, text-gray-900...)
+       next to theme-aware text, which left white text on white cards in dark mode. These map the
+       fixed colours onto the theme; Tailwind's own dark: variants load later and still win. */
+    .dark .bg-white { background-color: rgb(var(--color-surface)); }
+    .dark .bg-gray-50, .dark .bg-slate-50 { background-color: rgb(var(--color-surface-container-low)); }
+    .dark .bg-gray-100, .dark .bg-slate-100 { background-color: rgb(var(--color-surface-container)); }
+    .dark .bg-gray-200 { background-color: rgb(var(--color-surface-container-high)); }
+    .dark .hover\:bg-gray-50:hover, .dark .hover\:bg-gray-100:hover { background-color: rgb(var(--color-surface-container)); }
+    .dark .text-gray-900, .dark .text-gray-800, .dark .text-slate-900, .dark .text-slate-800 { color: rgb(var(--color-on-surface)); }
+    .dark .text-gray-700, .dark .text-gray-600, .dark .text-slate-700 { color: rgb(var(--color-on-surface) / .78); }
+    .dark .text-gray-500 { color: rgb(var(--color-on-surface-variant)); }
+    .dark .border-gray-100, .dark .border-gray-200, .dark .border-gray-300 { border-color: rgb(var(--color-outline-variant)); }
+    .dark .divide-gray-100 > * + *, .dark .divide-gray-200 > * + * { border-color: rgb(var(--color-outline-variant)); }
+    /* Frosted white chips over photos (bg-white/80 etc.) keep their dark text */
+    .dark [class*="bg-white/"][class*="text-gray-"] { color: #374151; }
+    /* Logo tiles stay white so uploaded logos remain legible */
+    .dark .bg-white:has(> img:only-child) { background-color: #fff; }
 </style>
 
 <script id="tailwind-config">

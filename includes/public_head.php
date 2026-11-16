@@ -232,5 +232,9 @@
         .pool-overlay {
             background: radial-gradient(circle at 60% 50%, transparent 20%, rgba(var(--theme-primary-rgb), 0.85) 90%);
         }
+        /* Testimonials: filled stars, equal-height cards, shadows not clipped by the carousel */
+        .testimonial-swiper { padding: 12px 12px 36px; margin: -12px -12px 0; }
+        .testimonial-swiper .swiper-slide { height: auto; }
+        .testimonial-swiper .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
     </style>
     <?= brand_js() ?>

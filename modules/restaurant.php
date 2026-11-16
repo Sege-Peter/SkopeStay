@@ -98,7 +98,7 @@ $occupied_rooms = $pdo->query("SELECT id, room_number FROM rooms WHERE status = 
 $tables = $pdo->query("SELECT table_number, status FROM restaurant_tables")->fetchAll();
 
 try {
-    $menu = $pdo->query("SELECT name, price, category as cat, description as 'desc', badge, emoji, image_url FROM restaurant_items WHERE status = 'Available'")->fetchAll();
+    $menu = $pdo->query("SELECT name, price, category AS cat, description AS `desc`, image_url FROM restaurant_items WHERE status = 'Available' ORDER BY category, name")->fetchAll();
 } catch (Exception $e) {
     $menu = [];
 }
@@ -145,7 +145,7 @@ include '../includes/head.php';
 
     <!-- Category Filter Tabs -->
     <div class="flex gap-2 overflow-x-auto pb-1">
-      <?php foreach (['All','Breakfast','Lunch','Dinner','Drinks','Desserts'] as $c): ?>
+      <?php foreach (array_merge(['All'], array_values(array_unique(array_column($menu, 'cat')))) as $c): $c = htmlspecialchars($c, ENT_QUOTES); ?>
       <button onclick="filterCat('<?= $c ?>')" data-cat="<?= $c ?>"
         class="cat-btn px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap border transition-all <?= $c==='All' ? 'bg-primary text-white border-primary shadow' : 'bg-white text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary' ?>">
         <?= $c ?>
@@ -160,7 +160,7 @@ include '../includes/head.php';
            style="transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;"
            onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 40px -12px rgba(0,0,0,0.18)'"
            onmouseout="this.style.transform='translateY(0)';this.style.boxShadow=''"
-           data-cat="<?= $item['cat'] ?>">
+           data-cat="<?= htmlspecialchars($item['cat'], ENT_QUOTES) ?>">
 
         <!-- Food Image -->
         <div class="h-44 relative overflow-hidden bg-gray-100">

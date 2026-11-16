@@ -1,6 +1,15 @@
 <?php
 require_once 'includes/config.php';
 
+/** Short caption for a venue card, based on what the venue is (not its position on the page). */
+function venue_caption(array $hall): string
+{
+    $name = strtolower((string)($hall['name'] ?? ''));
+    if (preg_match('/garden|lawn|ground|terrace|outdoor|beach|pool/', $name)) return 'Outdoor Elegance';
+    if (preg_match('/board|meeting|executive|summit/', $name) || (int)($hall['capacity'] ?? 0) <= 40) return 'Executive Meetings';
+    return 'Signature Venue';
+}
+
 // Fetch Live Real-Time Statistics
 $total_rooms = $pdo->query("SELECT COUNT(*) FROM rooms")->fetchColumn() ?: 0;
 $occupied_rooms = $pdo->query("SELECT COUNT(*) FROM rooms WHERE status = 'Occupied'")->fetchColumn() ?: 0;
@@ -425,7 +434,7 @@ $hall_imagery = [
                     <div class="bg-navy rounded-[2.5rem] p-7 text-white relative overflow-hidden group hover-lift shadow-luxury flex flex-col justify-between" data-aos="fade-left" data-aos-delay="100">
                         <div class="absolute -right-8 -top-8 w-32 h-32 bg-gold/20 rounded-full blur-2xl"></div>
                         <div>
-                            <span class="text-gold font-brand text-[10px] tracking-widest font-bold uppercase block mb-2">Executive Summit</span>
+                            <span class="text-gold font-brand text-[10px] tracking-widest font-bold uppercase block mb-2"><?= htmlspecialchars(venue_caption($halls[1])) ?></span>
                             <h3 class="text-2xl font-display font-bold mb-2"><?= htmlspecialchars($halls[1]['name']) ?></h3>
                             <p class="text-gray-300 text-xs sm:text-sm line-clamp-2 leading-relaxed mb-4">
                                 <?= htmlspecialchars($halls[1]['description'] ?? 'Intimate setting equipped with 4K teleconferencing and soundproofing.') ?>
@@ -448,12 +457,12 @@ $hall_imagery = [
                     <div class="rounded-[2.5rem] overflow-hidden relative group hover-lift shadow-luxury min-h-[220px]" data-aos="fade-left" data-aos-delay="200">
                         <img src="<?= $hall_imagery[1] ?>" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" alt="<?= htmlspecialchars($halls[2]['name']) ?>">
                         <div class="absolute inset-0 bg-navy/60 backdrop-blur-[2px] flex flex-col justify-end p-6 text-white transition-all group-hover:bg-navy/70">
-                            <span class="text-gold text-[10px] uppercase font-brand font-bold">Outdoor Elegance</span>
+                            <span class="text-gold text-[10px] uppercase font-brand font-bold"><?= htmlspecialchars(venue_caption($halls[2])) ?></span>
                             <h3 class="text-xl font-display font-bold mb-1"><?= htmlspecialchars($halls[2]['name']) ?></h3>
                             <div class="flex justify-between items-center mt-3">
                                 <span class="text-xs text-gray-200">Up to <?= htmlspecialchars($halls[2]['capacity']) ?> Attendees</span>
                                 <button onclick="openBookingWizard('Hall')" class="glass-luxury text-navy px-4 py-1.5 rounded-full font-ui font-semibold text-xs hover:bg-gold transition-colors">
-                                    Book Ground
+                                    Book Venue
                                 </button>
                             </div>
                         </div>
@@ -820,7 +829,7 @@ $hall_imagery = [
          10. DIRECT CONCIERGE INQUIRY & CONTACT SECTION
          ========================================================================= -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-        <div class="glass-dark-luxury rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-white border border-white/15 shadow-2xl relative overflow-hidden" data-aos="fade-up">
+        <div class="bg-navy rounded-[2.5rem] p-8 sm:p-12 md:p-16 text-white border border-white/10 shadow-2xl relative overflow-hidden" data-aos="fade-up">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-6 space-y-5">
                     <span class="font-brand text-gold tracking-[0.2em] text-xs font-bold uppercase block">Bespoke Concierge</span>

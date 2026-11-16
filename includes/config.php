@@ -1,9 +1,13 @@
 <?php
-// Database configuration
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'skopestay');
+// Database configuration. A server keeps its own login in includes/config.local.php (not in git),
+// which may define any of these constants first.
+if (is_file(__DIR__ . '/config.local.php')) {
+    require __DIR__ . '/config.local.php';
+}
+defined('DB_HOST') || define('DB_HOST', 'localhost');
+defined('DB_USER') || define('DB_USER', 'root');
+defined('DB_PASS') || define('DB_PASS', '');
+defined('DB_NAME') || define('DB_NAME', 'skopestay');
 
 try {
     $pdo = new PDO(
@@ -14,8 +18,10 @@ try {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    http_response_code(500);
-    die(json_encode(['success' => false, 'message' => 'Database connection failed: ' . $e->getMessage()]));
+    // Details go to the server log only; visitors never see paths or credentials
+    error_log('[SkopeStay] DB connection failed: ' . $e->getMessage());
+    http_response_code(503);
+    die(json_encode(['success' => false, 'message' => 'The service is temporarily unavailable. Please try again shortly.']));
 }
 
 if (session_status() === PHP_SESSION_NONE) {
