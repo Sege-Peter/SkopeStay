@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/config.php';
 
 // Check Authentication
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../auth/login.php");
+    header("Location: ../auth/login");
     exit;
 }
 
@@ -203,7 +203,7 @@ include __DIR__ . '/../includes/head.php';
                     <span>Work Order</span>
                 </button>
 
-                <button onclick="window.location.href='restaurant.php'" 
+                <button onclick="window.location.href='restaurant'" 
                         class="bg-navy text-white px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm hover:bg-navy-light transition-all shadow-sm hidden sm:flex items-center gap-2">
                     <span class="material-symbols-outlined text-[18px] text-gold">point_of_sale</span>
                     <span>POS Terminal</span>
@@ -317,7 +317,7 @@ include __DIR__ . '/../includes/head.php';
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         
         <!-- Dining / Restaurant POS -->
-        <a href="restaurant.php" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
+        <a href="restaurant" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
             <div class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-950/50 text-orange-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-xl">restaurant</span>
             </div>
@@ -329,7 +329,7 @@ include __DIR__ . '/../includes/head.php';
         </a>
 
         <!-- Banquets & Events -->
-        <a href="halls.php" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
+        <a href="halls" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
             <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-950/50 text-indigo-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-xl">domain</span>
             </div>
@@ -341,7 +341,7 @@ include __DIR__ . '/../includes/head.php';
         </a>
 
         <!-- Leisure & Infinity Pool -->
-        <a href="pool.php" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
+        <a href="pool" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
             <div class="w-10 h-10 rounded-lg bg-cyan-100 dark:bg-cyan-950/50 text-cyan-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-xl">pool</span>
             </div>
@@ -353,7 +353,7 @@ include __DIR__ . '/../includes/head.php';
         </a>
 
         <!-- SCM & Procurement Restock -->
-        <a href="procurement.php" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
+        <a href="procurement" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
             <div class="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-950/50 text-amber-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-xl">local_shipping</span>
             </div>
@@ -365,7 +365,7 @@ include __DIR__ . '/../includes/head.php';
         </a>
 
         <!-- Facilities & CMMS Work Orders -->
-        <a href="maintenance.php" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
+        <a href="maintenance" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
             <div class="w-10 h-10 rounded-lg bg-rose-100 dark:bg-rose-950/50 text-rose-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-xl">handyman</span>
             </div>
@@ -377,7 +377,7 @@ include __DIR__ . '/../includes/head.php';
         </a>
 
         <!-- HRMS Staff Directory -->
-        <a href="hrms.php" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
+        <a href="hrms" class="glass-card rounded-xl p-3.5 flex items-center gap-3 hover:border-gold/60 transition-all group">
             <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                 <span class="material-symbols-outlined text-xl">groups</span>
             </div>
@@ -507,7 +507,7 @@ include __DIR__ . '/../includes/head.php';
                         </h3>
                         <p class="text-xs text-gray-500 dark:text-gray-400">Departmental breakdown across resort divisions</p>
                     </div>
-                    <a href="accounting.php" class="text-xs font-bold text-gold hover:underline flex items-center gap-1">
+                    <a href="accounting" class="text-xs font-bold text-gold hover:underline flex items-center gap-1">
                         <span>Ledger & COA</span>
                         <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
                     </a>
@@ -596,7 +596,7 @@ include __DIR__ . '/../includes/head.php';
                                 <div class="text-[11px] text-gray-500">Presidential Suite 301 • Guest arrival at 16:00</div>
                             </div>
                         </div>
-                        <a href="maintenance.php" class="text-xs font-bold text-navy dark:text-gold hover:underline shrink-0">Inspect</a>
+                        <a href="maintenance" class="text-xs font-bold text-navy dark:text-gold hover:underline shrink-0">Inspect</a>
                     </div>
 
                     <div class="p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/80 dark:border-blue-800/40 flex items-center justify-between gap-3">
@@ -609,7 +609,7 @@ include __DIR__ . '/../includes/head.php';
                                 <div class="text-[11px] text-gray-500">LinenPro Egyptian cotton bedsheets • KSh 71,920</div>
                             </div>
                         </div>
-                        <a href="procurement.php" class="text-xs font-bold text-navy dark:text-gold hover:underline shrink-0">Approve</a>
+                        <a href="procurement" class="text-xs font-bold text-navy dark:text-gold hover:underline shrink-0">Approve</a>
                     </div>
 
                     <div class="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-800/40 flex items-center justify-between gap-3">
@@ -622,7 +622,7 @@ include __DIR__ . '/../includes/head.php';
                                 <div class="text-[11px] text-gray-500">Apex Engineers on-site at central plant</div>
                             </div>
                         </div>
-                        <a href="maintenance.php" class="text-xs font-bold text-navy dark:text-gold hover:underline shrink-0">Track</a>
+                        <a href="maintenance" class="text-xs font-bold text-navy dark:text-gold hover:underline shrink-0">Track</a>
                     </div>
                 </div>
             </div>
@@ -639,7 +639,7 @@ include __DIR__ . '/../includes/head.php';
                         <span class="material-symbols-outlined text-navy dark:text-gold">book_online</span>
                         Recent Reservations
                     </h3>
-                    <a href="bookings.php" class="text-xs font-bold text-navy dark:text-gold hover:underline">
+                    <a href="bookings" class="text-xs font-bold text-navy dark:text-gold hover:underline">
                         View All
                     </a>
                 </div>
@@ -691,7 +691,7 @@ include __DIR__ . '/../includes/head.php';
                         <span class="material-symbols-outlined text-gray-500">history</span>
                         Live Security & Audit Trail
                     </h3>
-                    <a href="audit_logs.php" class="text-xs font-bold text-navy dark:text-gold hover:underline">
+                    <a href="audit_logs" class="text-xs font-bold text-navy dark:text-gold hover:underline">
                         Audit Log
                     </a>
                 </div>
@@ -944,7 +944,7 @@ function handleRoomClick(room) {
             confirmButtonText: 'View Folio',
             confirmButtonColor: '#0B132B'
         }).then(r => {
-            if(r.isConfirmed) window.location.href = 'bookings.php';
+            if(r.isConfirmed) window.location.href = 'bookings';
         });
     } else if (room.status === 'Cleaning') {
         Swal.fire({
@@ -972,7 +972,7 @@ function handleRoomClick(room) {
                     Swal.fire('Error', 'Failed to update status', 'error');
                 }
             } else if (r.dismiss === Swal.DismissReason.cancel) {
-                window.location.href = 'maintenance.php';
+                window.location.href = 'maintenance';
             }
         });
     }

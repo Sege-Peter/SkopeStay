@@ -5,7 +5,15 @@ require_once 'includes/config.php';
 <html lang="en" class="scroll-smooth overflow-x-hidden w-full">
 <head>
     <title>Careers | <?= e(brand('hotel_name')) ?></title>
-<?php include 'includes/public_head.php'; ?>
+<?php
+$seo = [
+    'title' => 'Careers | ' . brand('hotel_name'),
+    'description' => 'Work at ' . brand('hotel_name') . '. Explore open roles in hospitality, guest experience and operations, and apply online.',
+    'path' => 'careers',
+    'image' => 'careers',
+    'jsonld' => [seo_breadcrumbs([['Home', ''], ['Careers', 'careers']])],
+];
+include 'includes/public_head.php'; ?>
 </head>
 <body class="bg-[#F8FAFC] text-navy relative overflow-x-hidden flex flex-col min-h-screen">
 <?php include 'includes/public_header.php'; ?>
@@ -110,7 +118,7 @@ require_once 'includes/config.php';
                     <p class="text-gray-600 text-sm mb-8 flex-1">Scale our property management API and build frictionless guest experiences.</p>
                     <div class="flex justify-between items-center border-t border-gray-100 pt-6 mt-auto">
                         <span class="font-bold text-navy">$140k - $180k</span>
-                        <a href="apply.php" class="text-gold font-bold flex items-center gap-1 hover:gap-2 transition-all">Apply <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+                        <a href="apply" class="text-gold font-bold flex items-center gap-1 hover:gap-2 transition-all">Apply <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
                     </div>
                 </div>
 
@@ -124,7 +132,7 @@ require_once 'includes/config.php';
                     <p class="text-gray-600 text-sm mb-8 flex-1">Curate world-class stays for our most discerning corporate clientele.</p>
                     <div class="flex justify-between items-center border-t border-gray-100 pt-6 mt-auto">
                         <span class="font-bold text-navy">$95k - $120k</span>
-                        <a href="apply.php" class="text-gold font-bold flex items-center gap-1 hover:gap-2 transition-all">Apply <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+                        <a href="apply" class="text-gold font-bold flex items-center gap-1 hover:gap-2 transition-all">Apply <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
                     </div>
                 </div>
 
@@ -138,7 +146,7 @@ require_once 'includes/config.php';
                     <p class="text-gray-600 text-sm mb-8 flex-1">Drive acquisition strategy across premium digital channels and partnerships.</p>
                     <div class="flex justify-between items-center border-t border-gray-100 pt-6 mt-auto">
                         <span class="font-bold text-navy">$110k - $150k</span>
-                        <a href="apply.php" class="text-gold font-bold flex items-center gap-1 hover:gap-2 transition-all">Apply <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+                        <a href="apply" class="text-gold font-bold flex items-center gap-1 hover:gap-2 transition-all">Apply <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
                     </div>
                 </div>
                 
@@ -147,7 +155,7 @@ require_once 'includes/config.php';
                     <span class="material-symbols-outlined text-gold text-5xl mb-4">auto_awesome</span>
                     <h3 class="font-poppins text-2xl font-bold mb-3">Don't see your fit?</h3>
                     <p class="text-gray-400 text-sm mb-8">We're always looking for exceptional talent. Send us an open application.</p>
-                    <a href="apply.php" class="bg-gold text-white px-8 py-3 rounded-full font-bold hover:bg-yellow-500 transition-colors shadow-lg">Submit CV</a>
+                    <a href="apply" class="bg-gold text-white px-8 py-3 rounded-full font-bold hover:bg-yellow-500 transition-colors shadow-lg">Submit CV</a>
                 </div>
             </div>
         </section>

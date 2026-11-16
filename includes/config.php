@@ -8,6 +8,8 @@ defined('DB_HOST') || define('DB_HOST', 'localhost');
 defined('DB_USER') || define('DB_USER', 'root');
 defined('DB_PASS') || define('DB_PASS', '');
 defined('DB_NAME') || define('DB_NAME', 'skopestay');
+// Public address for canonical links, sitemap and link previews (set in config.local.php on a server)
+defined('SITE_URL') || define('SITE_URL', '');
 
 try {
     $pdo = new PDO(
@@ -30,6 +32,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/rbac.php';
 require_once __DIR__ . '/branding.php';
+require_once __DIR__ . '/seo.php';
 
 // System Settings Helper Functions
 function get_all_settings($pdo) {

@@ -5,6 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Application Submitted | <?= e(brand('hotel_name')) ?></title>
+<meta name="robots" content="noindex, nofollow">
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -144,16 +145,16 @@
 <!-- TopNavBar -->
 <nav class="bg-surface-container-lowest top-0 shadow-sm transition-all duration-200 ease-in-out z-50 sticky">
 <div class="flex justify-between items-center h-20 px-margin-desktop w-full max-w-7xl mx-auto">
-<a href="index.php" class="font-headline-md text-headline-md font-bold text-on-surface dark:text-surface-bright"><?= e(brand_short_name()) ?></a>
+<a href="./" class="font-headline-md text-headline-md font-bold text-on-surface dark:text-surface-bright"><?= e(brand_short_name()) ?></a>
 <div class="hidden md:flex items-center gap-xl">
-<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="index.php">Explore</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="index.php#halls">Business</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="about.php">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="./">Explore</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="./#halls">Business</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="about">About</a>
 <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="mailto:<?= e(get_setting($pdo, 'support_email', 'support@skopestay.com')) ?>">Support</a>
 </div>
 <div class="flex items-center gap-md">
-<a href="auth/login.php" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors px-4 py-2">Login</a>
-<a href="careers.php" class="bg-primary text-on-primary px-6 py-2 rounded-lg font-body-md font-bold hover:opacity-90 transition-opacity">View Careers</a>
+<a href="auth/login" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors px-4 py-2">Login</a>
+<a href="careers" class="bg-primary text-on-primary px-6 py-2 rounded-lg font-body-md font-bold hover:opacity-90 transition-opacity">View Careers</a>
 </div>
 </div>
 </nav>
@@ -265,11 +266,11 @@
 
 <!-- Next Steps / Actions -->
 <section class="flex flex-col sm:flex-row items-center justify-center gap-md mb-2xl opacity-0 animate-fade-up delay-2">
-<a class="bg-primary text-on-primary px-xl py-lg rounded-lg font-headline-md text-headline-md flex items-center gap-2 hover:bg-primary/90 transition-all shadow-lg active:scale-95" href="index.php">
+<a class="bg-primary text-on-primary px-xl py-lg rounded-lg font-headline-md text-headline-md flex items-center gap-2 hover:bg-primary/90 transition-all shadow-lg active:scale-95" href="./">
     Return to Home
     <span class="material-symbols-outlined">arrow_forward</span>
 </a>
-<a href="careers.php" class="px-xl py-lg rounded-lg font-headline-md text-headline-md border border-outline hover:bg-surface-container-low transition-all flex items-center gap-2">
+<a href="careers" class="px-xl py-lg rounded-lg font-headline-md text-headline-md border border-outline hover:bg-surface-container-low transition-all flex items-center gap-2">
     <span class="material-symbols-outlined">work</span>
     Browse More Jobs
 </a>
@@ -293,9 +294,9 @@
 </div>
 <div class="flex flex-col gap-sm">
 <h4 class="font-body-md font-bold mb-xs">Legal</h4>
-<a class="font-caption text-caption text-surface-variant opacity-80 hover:opacity-100 hover:text-secondary-container transition-all" href="privacy.php">Privacy Policy</a>
-<a class="font-caption text-caption text-surface-variant opacity-80 hover:opacity-100 hover:text-secondary-container transition-all" href="terms.php">Terms of Service</a>
-<a class="font-caption text-caption text-surface-variant opacity-80 hover:opacity-100 hover:text-secondary-container transition-all" href="privacy.php">Cookie Policy</a>
+<a class="font-caption text-caption text-surface-variant opacity-80 hover:opacity-100 hover:text-secondary-container transition-all" href="privacy">Privacy Policy</a>
+<a class="font-caption text-caption text-surface-variant opacity-80 hover:opacity-100 hover:text-secondary-container transition-all" href="terms">Terms of Service</a>
+<a class="font-caption text-caption text-surface-variant opacity-80 hover:opacity-100 hover:text-secondary-container transition-all" href="privacy">Cookie Policy</a>
 </div>
 <div class="flex flex-col gap-sm">
 <h4 class="font-body-md font-bold mb-xs">Contact</h4>

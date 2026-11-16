@@ -60,7 +60,18 @@ $hall_imagery = [
 <html lang="en" class="scroll-smooth overflow-x-hidden w-full">
 <head>
     <title><?= e(brand('hotel_name')) ?> | Luxury Resort, Suites & Smart Bookings</title>
-<?php include 'includes/public_head.php'; ?>
+<?php
+$seo = [
+    'title' => brand('hotel_name') . ' | Luxury Resort, Suites & Smart Bookings',
+    'path' => '',
+    'image' => 'home',
+    'image_alt' => brand('hotel_name') . ' – resort exterior and poolside loungers',
+    'jsonld' => [
+        seo_hotel_jsonld(),
+        ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => brand('hotel_name'), 'url' => seo_url(), 'publisher' => ['@id' => seo_url('#hotel')]],
+    ],
+];
+include 'includes/public_head.php'; ?>
 </head>
 <body class="text-navy relative flex flex-col min-h-screen">
 <?php include 'includes/public_header.php'; ?>

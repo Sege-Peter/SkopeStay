@@ -12,3 +12,24 @@ RedirectMatch 404 /\.git
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
+
+# Clean URLs: /about serves about.php, and old .php links 301 to the clean address.
+# The JSON API and form POSTs are left alone so requests never lose their body.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^robots\.txt$ robots.php [L]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s(/(?:[^\s?]*/)?)index\.php[\s?]
+    RewriteRule ^ %1 [R=301,L,NE]
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{REQUEST_URI} !/(api|includes|database)/
+    RewriteCond %{THE_REQUEST} \s(/[^\s?]+)\.php[\s?]
+    RewriteRule ^ %1 [R=301,L,NE]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L]
+</IfModule>

@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pin_code'])) {
         $_SESSION['pos_user_id'] = $user['id'];
         $_SESSION['pos_username'] = $user['username'];
         $_SESSION['pos_role'] = $user['role'];
-        header("Location: restaurant.php");
+        header("Location: restaurant");
         exit;
     } else {
         $pos_auth_error = 'Invalid PIN code.';
@@ -60,7 +60,7 @@ if (!$is_logged_in) {
                     </button>
                 </div>
                 <div class="text-center">
-                    <a href="../auth/login.php" class="text-xs text-gray-500 hover:text-white transition-colors">Standard Dashboard Login</a>
+                    <a href="../auth/login" class="text-xs text-gray-500 hover:text-white transition-colors">Standard Dashboard Login</a>
                 </div>
             </form>
         </div>

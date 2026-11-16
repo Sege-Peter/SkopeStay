@@ -68,7 +68,7 @@ $can_settings = $user_id && has_permission($pdo, $user_id, 'settings_manage');
             <div id="msg-panel" class="hidden absolute right-0 top-full mt-2 w-[min(92vw,360px)] bg-surface rounded-2xl shadow-2xl border border-outline-variant/50 overflow-hidden z-50">
                 <div class="px-4 py-3 border-b border-outline-variant/50 flex items-center justify-between">
                     <p class="font-bold text-sm text-on-surface">Guest Messages</p>
-                    <a href="inquiries.php" class="text-xs font-bold text-primary hover:underline">Open inbox</a>
+                    <a href="inquiries" class="text-xs font-bold text-primary hover:underline">Open inbox</a>
                 </div>
                 <div id="msg-list" class="max-h-[60vh] overflow-y-auto divide-y divide-outline-variant/30">
                     <p class="p-6 text-center text-xs text-on-surface-variant">Loading...</p>
@@ -92,13 +92,13 @@ $can_settings = $user_id && has_permission($pdo, $user_id, 'settings_manage');
                     <p class="text-sm font-bold text-on-surface"><?= e($current_username) ?></p>
                     <p class="text-[10px] text-on-surface-variant uppercase tracking-wider"><?= e($current_role) ?></p>
                 </div>
-                <a href="profile.php" class="flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">account_circle</span>My profile</a>
-                <a href="profile.php#password" class="flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">key</span>Change password</a>
+                <a href="profile" class="flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">account_circle</span>My profile</a>
+                <a href="profile#password" class="flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">key</span>Change password</a>
                 <?php if ($can_settings): ?>
-                <a href="settings.php" class="flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">settings</span>System settings</a>
-                <a href="settings.php#branding" class="flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">palette</span>Branding & colours</a>
+                <a href="settings" class="flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">settings</span>System settings</a>
+                <a href="settings#branding" class="flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">palette</span>Branding & colours</a>
                 <?php endif; ?>
-                <a href="../index.php" target="_blank" class="flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">open_in_new</span>View website</a>
+                <a href="../" target="_blank" class="flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container-low"><span class="material-symbols-outlined text-[20px]">open_in_new</span>View website</a>
                 <div class="border-t border-outline-variant/40 mt-1 pt-1">
                     <a href="../api/auth.php?action=logout" class="flex items-center gap-3 px-4 py-2.5 text-sm font-bold text-error hover:bg-error/10"><span class="material-symbols-outlined text-[20px]">logout</span>Sign out</a>
                 </div>
@@ -173,7 +173,7 @@ $can_settings = $user_id && has_permission($pdo, $user_id, 'settings_manage');
 
             const ml = document.getElementById('msg-list');
             ml.innerHTML = d.messages.length ? d.messages.map(m => `
-                <a href="inquiries.php?open=${m.id}" class="flex gap-3 px-4 py-3 hover:bg-surface-container-low transition-colors">
+                <a href="inquiries?open=${m.id}" class="flex gap-3 px-4 py-3 hover:bg-surface-container-low transition-colors">
                     <span class="w-9 h-9 rounded-full bg-navy text-white flex items-center justify-center font-bold text-xs shrink-0">${esc((m.full_name || '?').slice(0, 2).toUpperCase())}</span>
                     <span class="min-w-0"><span class="block text-sm font-bold text-on-surface truncate">${esc(m.full_name)} <span class="font-normal text-[10px] text-on-surface-variant">· ${esc(m.inquiry_type)}</span></span><span class="block text-xs text-on-surface-variant truncate">${esc(m.preview)}</span></span>
                 </a>`).join('') : '<p class="p-8 text-center text-xs text-on-surface-variant">No unread guest messages.</p>';

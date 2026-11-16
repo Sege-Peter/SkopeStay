@@ -72,13 +72,13 @@ function require_permission($pdo, $permission_name) {
     $user_id = $_SESSION['user_id'] ?? null;
     
     if (!$user_id) {
-        header("Location: ../auth/login.php");
+        header("Location: ../auth/login");
         exit;
     }
 
     if (!has_permission($pdo, $user_id, $permission_name)) {
         // Redirect to a 403 or dashboard
-        header("Location: ../modules/dashboard.php?error=access_denied");
+        header("Location: ../modules/dashboard?error=access_denied");
         exit;
     }
 }

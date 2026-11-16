@@ -3,7 +3,7 @@ require_once __DIR__ . '/../includes/config.php';
 
 // If already authenticated, redirect straight to dashboard
 if (isset($_SESSION['user_id'])) {
-    header("Location: ../modules/dashboard.php");
+    header("Location: ../modules/dashboard");
     exit;
 }
 $page_title = "Sign In | " . brand('hotel_name');
@@ -21,6 +21,7 @@ $allow_signup = get_setting($pdo, 'allow_public_signup', '0') === '1';
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title><?= e($page_title) ?></title>
+    <meta name="robots" content="noindex, follow">
     <?= brand_favicon_tags() ?>
 
     <!-- Google Fonts: Playfair Display, Montserrat, Inter -->
@@ -149,7 +150,7 @@ $allow_signup = get_setting($pdo, 'allow_public_signup', '0') === '1';
 
             <!-- Top Left: Brand Header with Logo -->
             <div class="relative z-10 flex items-center justify-between">
-                <a href="../index.php" class="inline-flex items-center gap-3 group">
+                <a href="../" class="inline-flex items-center gap-3 group">
                     <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-white/95 p-1 shadow-lg border border-gold/40 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
                         <img src="<?= e(brand_logo_url()) ?>" alt="<?= e(brand('hotel_name')) ?> logo" class="w-full h-full object-contain">
                     </div>
@@ -241,7 +242,7 @@ $allow_signup = get_setting($pdo, 'allow_public_signup', '0') === '1';
             
             <!-- Top Controls (Back Link & Brand Pill) -->
             <div class="flex items-center justify-between shrink-0 mb-2">
-                <a href="../index.php" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-navy transition-all duration-200 group">
+                <a href="../" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-navy transition-all duration-200 group">
                     <div class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center group-hover:bg-navy group-hover:text-gold transition-colors shadow-sm">
                         <span class="material-symbols-outlined text-[16px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
                     </div>
@@ -385,7 +386,7 @@ $allow_signup = get_setting($pdo, 'allow_public_signup', '0') === '1';
                 <div class="text-center pt-3 mt-3 border-t border-gray-200/80">
                     <p class="text-[11px] text-gray-500 font-medium">
                         Don't have an enterprise account? 
-                        <a href="signup.php" class="text-navy font-bold hover:text-gold transition-colors inline-flex items-center gap-0.5">
+                        <a href="signup" class="text-navy font-bold hover:text-gold transition-colors inline-flex items-center gap-0.5">
                             <span>Create an Account</span>
                             <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
                         </a>
@@ -398,11 +399,11 @@ $allow_signup = get_setting($pdo, 'allow_public_signup', '0') === '1';
             <div class="text-center pt-2 shrink-0 text-[11px] text-gray-400 font-sans">
                 <p>&copy; <?= date('Y') ?> <?= e(brand('hotel_name')) ?>.</p>
                 <div class="flex justify-center items-center gap-3 mt-1 text-gray-400 text-[10px]">
-                    <a href="../terms.php" class="hover:text-gray-600 transition-colors">Terms</a>
+                    <a href="../terms" class="hover:text-gray-600 transition-colors">Terms</a>
                     <span>•</span>
                     <a href="mailto:<?= e(get_setting($pdo, 'support_email', 'support@skopestay.com')) ?>" class="hover:text-gray-600 transition-colors">IT Support</a>
                     <span>•</span>
-                    <a href="../index.php" class="hover:text-gray-600 transition-colors">Guest Portal</a>
+                    <a href="../" class="hover:text-gray-600 transition-colors">Guest Portal</a>
                 </div>
             </div>
         </div>
@@ -510,7 +511,7 @@ $allow_signup = get_setting($pdo, 'allow_public_signup', '0') === '1';
                         timer: 1200,
                         timerProgressBar: true
                     }).then(() => {
-                        window.location.href = <?= json_encode($next ?: '../modules/dashboard.php') ?>;
+                        window.location.href = <?= json_encode($next ?: '../modules/dashboard') ?>;
                     });
                 } else {
                     Swal.fire({

@@ -7,7 +7,7 @@
     </div>
     <div class="flex flex-wrap justify-center gap-4 md:gap-lg">
         <a class="text-on-surface-variant hover:text-primary transition-colors" href="mailto:<?= e(get_setting($pdo, 'support_email', 'support@skopestay.com')) ?>">Support</a>
-        <a class="text-on-surface-variant hover:text-primary transition-colors" href="../privacy.php">Privacy Policy</a>
-        <a class="text-on-surface-variant hover:text-primary transition-colors" href="../terms.php">Terms of Service</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="../privacy">Privacy Policy</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="../terms">Terms of Service</a>
     </div>
 </footer>

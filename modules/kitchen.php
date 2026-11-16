@@ -80,11 +80,11 @@ require_once '../includes/config.php';
                 <span class="material-symbols-outlined">dashboard</span>
                 <span class="text-label-md font-label-md">KDS Dashboard</span>
             </li>
-            <li onclick="window.location.href='restaurant.php'" class="flex items-center gap-md text-on-primary-container/70 px-md py-sm hover:bg-surface-container-highest/20 hover:text-on-primary-container transition-all cursor-pointer">
+            <li onclick="window.location.href='restaurant'" class="flex items-center gap-md text-on-primary-container/70 px-md py-sm hover:bg-surface-container-highest/20 hover:text-on-primary-container transition-all cursor-pointer">
                 <span class="material-symbols-outlined">point_of_sale</span>
                 <span class="text-label-md font-label-md">Back to POS</span>
             </li>
-            <li onclick="window.location.href='dashboard.php'" class="flex items-center gap-md text-on-primary-container/70 px-md py-sm hover:bg-surface-container-highest/20 hover:text-on-primary-container transition-all cursor-pointer">
+            <li onclick="window.location.href='dashboard'" class="flex items-center gap-md text-on-primary-container/70 px-md py-sm hover:bg-surface-container-highest/20 hover:text-on-primary-container transition-all cursor-pointer">
                 <span class="material-symbols-outlined">arrow_back</span>
                 <span class="text-label-md font-label-md">Main Dashboard</span>
             </li>

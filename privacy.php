@@ -5,7 +5,10 @@ require_once 'includes/config.php';
 <html lang="en" class="scroll-smooth overflow-x-hidden w-full">
 <head>
     <title>Privacy Policy | <?= e(brand('hotel_name')) ?></title>
-<?php include 'includes/public_head.php'; ?>
+<?php
+$seo = ['title' => 'Privacy Policy | ' . brand('hotel_name'), 'description' => 'How ' . brand('hotel_name') . ' collects, uses and protects your personal information.', 'path' => 'privacy',
+        'jsonld' => [seo_breadcrumbs([['Home', ''], ['Privacy Policy', 'privacy']])]];
+include 'includes/public_head.php'; ?>
 <style>
     .policy-section:target {
         scroll-margin-top: 100px;

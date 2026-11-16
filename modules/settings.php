@@ -123,7 +123,7 @@ include __DIR__ . '/../includes/head.php';
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Your property's name, logo, colours and rules. Changes apply to the website, sign-in page, admin panel and receipts.</p>
         </div>
         <div class="flex items-center gap-2.5">
-            <a href="../index.php" target="_blank" class="px-3.5 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs font-bold text-gray-700 dark:text-gray-200 hover:border-gold flex items-center gap-1.5">
+            <a href="../" target="_blank" class="px-3.5 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-xs font-bold text-gray-700 dark:text-gray-200 hover:border-gold flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-[16px]">open_in_new</span> Preview website
             </a>
             <?php if ($s('maintenance_mode', '0') === '1'): ?>
@@ -490,7 +490,7 @@ include __DIR__ . '/../includes/head.php';
                         <h2 class="text-xl font-luxury font-bold text-gray-900 dark:text-white flex items-center gap-2"><span class="material-symbols-outlined text-gold">manage_accounts</span>Staff Directory</h2>
                         <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Accounts that can sign in. Manage roles and permissions in the RBAC matrix.</p>
                     </div>
-                    <a href="user_management.php" class="px-5 py-2.5 rounded-xl bg-navy text-white font-bold text-sm shadow-md flex items-center gap-2">
+                    <a href="user_management" class="px-5 py-2.5 rounded-xl bg-navy text-white font-bold text-sm shadow-md flex items-center gap-2">
                         <span class="material-symbols-outlined text-[18px] text-gold">admin_panel_settings</span> Manage roles
                     </a>
                 </div>

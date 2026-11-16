@@ -75,7 +75,7 @@ function guard_access_denied_page() {
        . 'img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:16px;padding:6px}</style></head><body><div class="c">'
        . '<img src="' . e(brand_logo_url()) . '" alt="">'
        . '<h1>Access restricted</h1><p>Your account does not have permission to open this page. Ask a system administrator to update your role if you need access.</p>'
-       . '<a class="p" href="dashboard.php">Go to dashboard</a><a class="s" href="profile.php">My profile</a><a class="s" href="../api/auth.php?action=logout">Sign out</a>'
+       . '<a class="p" href="dashboard">Go to dashboard</a><a class="s" href="profile">My profile</a><a class="s" href="../api/auth.php?action=logout">Sign out</a>'
        . '</div></body></html>';
     exit;
 }
@@ -104,7 +104,7 @@ if (!$__is_cli && in_array($__dir, ['modules', 'api'], true)) {
                 guard_deny_json(401, $reason === 'timeout' ? 'Your session expired. Please sign in again.' : 'This account has been deactivated.');
             }
             if ($__dir === 'modules') {
-                header('Location: ../auth/login.php?reason=' . $reason);
+                header('Location: ../auth/login?reason=' . $reason);
                 exit;
             }
         } else {
@@ -120,7 +120,7 @@ if (!$__is_cli && in_array($__dir, ['modules', 'api'], true)) {
             // restaurant.php shows its own PIN screen when locked
         } elseif (!$uid) {
             $next = urlencode($_SERVER['REQUEST_URI'] ?? '');
-            header("Location: ../auth/login.php?next=$next");
+            header("Location: ../auth/login?next=$next");
             exit;
         }
         elseif (array_key_exists($__script, MODULE_PERMISSIONS) && !user_can($pdo, $uid, MODULE_PERMISSIONS[$__script])) {

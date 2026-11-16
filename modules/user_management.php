@@ -5,7 +5,7 @@ require_once '../includes/config.php';
 // Only Super Admin and Hotel Manager can access
 $uid = $_SESSION['user_id'] ?? null;
 if (!$uid || !has_permission($pdo, $uid, 'manage_users')) {
-    header("Location: dashboard.php?error=access_denied"); exit;
+    header("Location: dashboard?error=access_denied"); exit;
 }
 
 // Load all staff users with their primary role

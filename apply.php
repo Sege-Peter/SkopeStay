@@ -5,7 +5,15 @@ require_once 'includes/config.php';
 <html lang="en" class="scroll-smooth overflow-x-hidden w-full">
 <head>
     <title>Apply | <?= e(brand('hotel_name')) ?></title>
-<?php include 'includes/public_head.php'; ?>
+<?php
+$seo = [
+    'title' => 'Apply | ' . brand('hotel_name'),
+    'description' => 'Apply to join the team at ' . brand('hotel_name') . '. Send your details and CV online.',
+    'path' => 'apply',
+    'image' => 'careers',
+    'jsonld' => [seo_breadcrumbs([['Home', ''], ['Careers', 'careers'], ['Apply', 'apply']])],
+];
+include 'includes/public_head.php'; ?>
 <style>
     .form-input-focus {
         transition: all 0.2s ease-in-out;
@@ -236,7 +244,7 @@ require_once 'includes/config.php';
                     </label>
                     <label class="flex items-start gap-4 cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-colors">
                         <input class="mt-1 w-5 h-5 rounded border-gray-300 text-gold focus:ring-gold" required="" type="checkbox"/>
-                        <span class="text-sm">I have read and agree to the <a class="text-gold font-bold hover:underline" href="privacy.php">Privacy Policy</a> regarding the collection and storage of my personal data.</span>
+                        <span class="text-sm">I have read and agree to the <a class="text-gold font-bold hover:underline" href="privacy">Privacy Policy</a> regarding the collection and storage of my personal data.</span>
                     </label>
                     <label class="flex items-start gap-4 cursor-pointer hover:bg-gray-50 p-2 rounded-lg transition-colors">
                         <input class="mt-1 w-5 h-5 rounded border-gray-300 text-gold focus:ring-gold" type="checkbox"/>
@@ -269,7 +277,7 @@ require_once 'includes/config.php';
             confirmButtonColor: '#0F172A',
             confirmButtonText: 'Return to Careers'
         }).then((result) => {
-            window.location.href = 'careers.php';
+            window.location.href = 'careers';
         });
     });
 

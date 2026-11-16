@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/config.php';
 // Self-registration is controlled from Settings > Security & Access
 if (get_setting($pdo, 'allow_public_signup', '0') !== '1') {
-    header('Location: login.php');
+    header('Location: login');
     exit;
 }
 $page_title = "Sign Up | SkopeStay";
@@ -26,7 +26,7 @@ include '../includes/head.php';
 <section class="w-full md:w-1/2 h-full flex flex-col justify-center items-center p-8 bg-surface-container-lowest overflow-y-auto">
 <div class="w-full max-w-md space-y-8 py-8">
 <!-- Back to Homepage -->
-<a href="../index.php" class="inline-flex items-center gap-2 text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors group">
+<a href="../" class="inline-flex items-center gap-2 text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors group">
     <span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
     Back to Homepage
 </a>
@@ -89,7 +89,7 @@ include '../includes/head.php';
 </button>
 
 <div class="mt-6 text-center text-on-surface-variant font-body-md">
-    Already have an account? <a href="login.php" class="text-primary font-bold hover:underline transition-all">Sign In</a>
+    Already have an account? <a href="login" class="text-primary font-bold hover:underline transition-all">Sign In</a>
 </div>
 </form>
 
@@ -97,7 +97,7 @@ include '../includes/head.php';
 <div class="pt-8 mt-4 border-t border-outline-variant/30 flex flex-col sm:flex-row justify-between items-center gap-4">
 <div class="flex items-center gap-4 text-outline">
 <a class="font-caption text-caption hover:text-primary transition-colors" href="mailto:support@skopestay.com">Support</a>
-<a class="font-caption text-caption hover:text-primary transition-colors" href="../terms.php">Terms of Service</a>
+<a class="font-caption text-caption hover:text-primary transition-colors" href="../terms">Terms of Service</a>
 </div>
 <div class="font-caption text-caption text-outline">
                         <?= e(brand_short_name()) ?> v2.6.0
@@ -137,7 +137,7 @@ include '../includes/head.php';
                         timer: 2000,
                         showConfirmButton: false
                     }).then(() => {
-                        window.location.href = 'login.php';
+                        window.location.href = 'login';
                     });
                 } else {
                     Swal.fire('Error', json.message, 'error');

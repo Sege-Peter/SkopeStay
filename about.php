@@ -5,7 +5,18 @@ require_once 'includes/config.php';
 <html lang="en" class="scroll-smooth overflow-x-hidden w-full">
 <head>
     <title>About Us | <?= e(brand('hotel_name')) ?></title>
-<?php include 'includes/public_head.php'; ?>
+<?php
+$seo = [
+    'title' => 'About Us | ' . brand('hotel_name'),
+    'description' => 'The story behind ' . brand('hotel_name') . ': luxury suites, fine dining, events and leisure' . (get_setting($pdo, 'contact_city', '') ? ' in ' . get_setting($pdo, 'contact_city', '') : '') . ', run with care by our team.',
+    'path' => 'about',
+    'image' => 'about',
+    'jsonld' => [
+        ['@context' => 'https://schema.org', '@type' => 'AboutPage', 'name' => 'About ' . brand('hotel_name'), 'url' => seo_url('about'), 'about' => ['@type' => 'Hotel', 'name' => brand('hotel_name'), 'url' => seo_url()]],
+        seo_breadcrumbs([['Home', ''], ['About', 'about']]),
+    ],
+];
+include 'includes/public_head.php'; ?>
 </head>
 <body class="text-navy relative flex flex-col min-h-screen">
 <?php include 'includes/public_header.php'; ?>

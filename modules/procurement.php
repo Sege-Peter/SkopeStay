@@ -23,7 +23,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         try {
             $stmt = $pdo->prepare("INSERT INTO suppliers (supplier_code, name, category, contact_person, email, phone, address, tax_pin, payment_terms, status) VALUES (?,?,?,?,?,?,?,?,?, 'Active')");
             $stmt->execute([$code, $name, $category, $contact, $email, $phone, $address, $tax_pin, $terms]);
-            header("Location: procurement.php?tab=suppliers&msg=supplier_added");
+            header("Location: procurement?tab=suppliers&msg=supplier_added");
             exit;
         } catch (Exception $e) {
             $error_msg = "Error registering supplier: " . $e->getMessage();
@@ -68,7 +68,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 }
             }
             $pdo->commit();
-            header("Location: procurement.php?tab=orders&msg=po_created");
+            header("Location: procurement?tab=orders&msg=po_created");
             exit;
         } catch (Exception $e) {
             $pdo->rollBack();
@@ -96,7 +96,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
             $stmt = $pdo->prepare("UPDATE purchase_orders SET status = ?, approved_by = IF(?='Approved', 'General Manager', approved_by) WHERE id = ?");
             $stmt->execute([$new_status, $new_status, $po_id]);
-            header("Location: procurement.php?tab=orders&msg=status_updated");
+            header("Location: procurement?tab=orders&msg=status_updated");
             exit;
         } catch (Exception $e) {
             $error_msg = "Error updating PO status: " . $e->getMessage();

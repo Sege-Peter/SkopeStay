@@ -28,7 +28,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                     $pdo->prepare("UPDATE rooms SET status = 'Cleaning' WHERE id = ?")->execute([$room_id]);
                 }
             }
-            header("Location: maintenance.php?tab=housekeeping&msg=hk_updated");
+            header("Location: maintenance?tab=housekeeping&msg=hk_updated");
             exit;
         } catch (Exception $e) {
             $error_msg = "Error updating housekeeping status: " . $e->getMessage();
@@ -51,7 +51,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         try {
             $stmt = $pdo->prepare("INSERT INTO maintenance_orders (ticket_number, title, category, priority, room_id, description, assigned_to, status, reported_by) VALUES (?,?,?,?,?,?,?, 'Open', ?)");
             $stmt->execute([$ticketNo, $title, $category, $priority, $room_id, $description, $assigned_to, $reported_by]);
-            header("Location: maintenance.php?tab=workorders&msg=ticket_created");
+            header("Location: maintenance?tab=workorders&msg=ticket_created");
             exit;
         } catch (Exception $e) {
             $error_msg = "Error creating work order: " . $e->getMessage();
@@ -66,7 +66,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         try {
             $stmt = $pdo->prepare("UPDATE maintenance_orders SET status = 'Resolved', resolution_notes = ?, resolved_at = NOW() WHERE id = ?");
             $stmt->execute([$notes, $ticket_id]);
-            header("Location: maintenance.php?tab=workorders&msg=ticket_resolved");
+            header("Location: maintenance?tab=workorders&msg=ticket_resolved");
             exit;
         } catch (Exception $e) {
             $error_msg = "Error resolving work order: " . $e->getMessage();

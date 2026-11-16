@@ -153,7 +153,7 @@ include '../includes/head.php';
                         <span class="material-symbols-outlined text-[18px]">cancel</span></button>
                     <?php endif; ?>
                     <?php if(in_array($b['status'],['Active','CheckedOut'])): ?>
-                    <a href="print_receipt.php?type=booking&id=<?= $b['id'] ?>" target="_blank" class="p-1.5 text-on-surface-variant hover:text-primary transition-colors" title="Print Receipt">
+                    <a href="print_receipt?type=booking&id=<?= $b['id'] ?>" target="_blank" class="p-1.5 text-on-surface-variant hover:text-primary transition-colors" title="Print Receipt">
                         <span class="material-symbols-outlined text-[18px]">print</span></a>
                     <?php endif; ?>
                 </div></td>

@@ -28,7 +28,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 (employee_code, first_name, last_name, email, phone, department_id, designation, salary, hire_date, national_id, bank_name, bank_account, status)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Active')");
             $stmt->execute([$empCode, $first_name, $last_name, $email, $phone, $dept_id, $designation, $salary, $hire_date, $national_id, $bank_name, $bank_account]);
-            header("Location: hrms.php?tab=directory&msg=employee_added");
+            header("Location: hrms?tab=directory&msg=employee_added");
             exit;
         } catch (Exception $e) {
             $error_msg = "Error adding employee: " . $e->getMessage();
@@ -47,7 +47,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         try {
             $stmt = $pdo->prepare("INSERT INTO employee_shifts (employee_id, shift_name, shift_date, start_time, end_time, notes, status) VALUES (?,?,?,?,?,?, 'Scheduled')");
             $stmt->execute([$emp_id, $shift_name, $shift_date, $start_time, $end_time, $notes]);
-            header("Location: hrms.php?tab=shifts&msg=shift_scheduled");
+            header("Location: hrms?tab=shifts&msg=shift_scheduled");
             exit;
         } catch (Exception $e) {
             $error_msg = "Error scheduling shift: " . $e->getMessage();
@@ -61,7 +61,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         try {
             $stmt = $pdo->prepare("UPDATE leave_requests SET status = ? WHERE id = ?");
             $stmt->execute([$status, $leave_id]);
-            header("Location: hrms.php?tab=leaves&msg=leave_updated");
+            header("Location: hrms?tab=leaves&msg=leave_updated");
             exit;
         } catch (Exception $e) {
             $error_msg = "Error updating leave: " . $e->getMessage();
@@ -80,7 +80,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         try {
             $stmt = $pdo->prepare("INSERT INTO leave_requests (employee_id, leave_type, start_date, end_date, days_count, reason, status) VALUES (?,?,?,?,?,?, 'Pending')");
             $stmt->execute([$emp_id, $leave_type, $start_date, $end_date, $days, $reason]);
-            header("Location: hrms.php?tab=leaves&msg=leave_submitted");
+            header("Location: hrms?tab=leaves&msg=leave_submitted");
             exit;
         } catch (Exception $e) {
             $error_msg = "Error submitting leave: " . $e->getMessage();

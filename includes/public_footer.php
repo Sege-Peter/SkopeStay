@@ -54,11 +54,11 @@
                 <div>
                     <h4 class="font-brand font-bold text-xs uppercase tracking-[0.2em] text-gold mb-5">Experiences</h4>
                     <ul class="space-y-3 text-gray-400 text-sm font-ui">
-                        <li><a href="index.php#rooms" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Suites & Sanctuaries</a></li>
-                        <li><a href="index.php#halls" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Grand Ballroom & Grounds</a></li>
-                        <li><a href="index.php#pool" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> The Infinity Escape</a></li>
-                        <li><a href="index.php#restaurant" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Signature Fine Dining</a></li>
-                        <li><a href="index.php#amenities" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Resort Amenities</a></li>
+                        <li><a href="./#rooms" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Suites & Sanctuaries</a></li>
+                        <li><a href="./#halls" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Grand Ballroom & Grounds</a></li>
+                        <li><a href="./#pool" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> The Infinity Escape</a></li>
+                        <li><a href="./#restaurant" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Signature Fine Dining</a></li>
+                        <li><a href="./#amenities" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Resort Amenities</a></li>
                     </ul>
                 </div>
                 
@@ -66,11 +66,11 @@
                 <div>
                     <h4 class="font-brand font-bold text-xs uppercase tracking-[0.2em] text-gold mb-5">The Resort</h4>
                     <ul class="space-y-3 text-gray-400 text-sm font-ui">
-                        <li><a href="about.php" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> About <?= e(brand_short_name()) ?></a></li>
-                        <li><a href="careers.php" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Career Opportunities</a></li>
-                        <li><a href="privacy.php" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Privacy Policy</a></li>
-                        <li><a href="terms.php" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Terms & Conditions</a></li>
-                        <li><a href="auth/login.php" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Staff & Guest Access</a></li>
+                        <li><a href="about" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> About <?= e(brand_short_name()) ?></a></li>
+                        <li><a href="careers" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Career Opportunities</a></li>
+                        <li><a href="privacy" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Privacy Policy</a></li>
+                        <li><a href="terms" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Terms & Conditions</a></li>
+                        <li><a href="auth/login" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Staff & Guest Access</a></li>
                     </ul>
                 </div>
 

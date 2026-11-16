@@ -1,9 +1,8 @@
     <!-- Meta & SEO Essentials -->
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
-    <meta name="description" content="<?= e(get_setting($pdo, 'meta_description', '')) ?>">
-    <meta property="og:site_name" content="<?= e(brand('hotel_name')) ?>">
-    <meta property="og:image" content="<?= e(brand_logo_url()) ?>">
+    <?php require_once __DIR__ . '/seo.php'; echo seo_tags($seo ?? []); ?>
+    <meta name="theme-color" content="<?= e(brand_palette()['primary']) ?>">
     <?= brand_favicon_tags() ?>
     
     <!-- Premium Google Fonts: Playfair Display, Montserrat, Poppins, Inter -->

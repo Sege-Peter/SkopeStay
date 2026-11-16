@@ -8,6 +8,7 @@
 $__title = isset($page_title) ? str_replace('SkopeStay', brand_short_name(), $page_title) : brand('hotel_name') . ' Management';
 ?>
 <title><?= e($__title) ?></title>
+<meta name="robots" content="noindex, nofollow">
 <?= brand_favicon_tags() ?>
 <?= csrf_meta() ?>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>

@@ -5,7 +5,10 @@ require_once 'includes/config.php';
 <html lang="en" class="scroll-smooth overflow-x-hidden w-full">
 <head>
     <title>Terms of Service | <?= e(brand('hotel_name')) ?></title>
-<?php include 'includes/public_head.php'; ?>
+<?php
+$seo = ['title' => 'Terms of Service | ' . brand('hotel_name'), 'description' => 'Booking, cancellation and website terms for ' . brand('hotel_name') . '.', 'path' => 'terms',
+        'jsonld' => [seo_breadcrumbs([['Home', ''], ['Terms of Service', 'terms']])]];
+include 'includes/public_head.php'; ?>
 <style>
     section[id] {
         scroll-margin-top: 100px;

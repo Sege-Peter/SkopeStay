@@ -29,7 +29,7 @@ include '../includes/head.php';
             </nav>
             <h1 class="font-bold text-2xl md:text-3xl text-on-surface">Room Availability</h1>
         </div>
-        <a href="add_room.php" class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md hover:bg-primary/90 active:scale-95 transition-all">
+        <a href="add_room" class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md hover:bg-primary/90 active:scale-95 transition-all">
             <span class="material-symbols-outlined text-[18px]">add</span> Add Room
         </a>
     </div>

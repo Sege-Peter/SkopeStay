@@ -72,7 +72,7 @@ $role_style = $role_badge_colors[$current_role] ?? 'background:rgba(255,255,255,
               transition-transform duration-300 -translate-x-full md:translate-x-0">
 
     <!-- Logo & Brand Header -->
-    <a href="dashboard.php" class="flex items-center gap-3 px-5 py-4 border-b border-white/10 flex-shrink-0">
+    <a href="dashboard" class="flex items-center gap-3 px-5 py-4 border-b border-white/10 flex-shrink-0">
         <?php if (brand('logo_display') === 'icon'): ?>
         <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center border border-gold/30 shrink-0">
             <span class="material-symbols-outlined text-2xl"><?= e(brand('brand_icon')) ?></span>
@@ -119,7 +119,7 @@ $role_style = $role_badge_colors[$current_role] ?? 'background:rgba(255,255,255,
                 <?php foreach ($visible_items as $item):
                     $active = ($current_page === $item['href']);
                 ?>
-                <a href="<?= htmlspecialchars($item['href']) ?>"
+                <a href="<?= htmlspecialchars(preg_replace('/\.php$/', '', $item['href'])) ?>"
                    class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all duration-150 group <?= $active ? 'is-active' : '' ?>"
                    <?= $active ? 'aria-current="page"' : '' ?>>
                     <span class="material-symbols-outlined text-[18px] flex-shrink-0 transition-transform group-hover:scale-110"><?= htmlspecialchars($item['icon']) ?></span>
@@ -146,13 +146,13 @@ $role_style = $role_badge_colors[$current_role] ?? 'background:rgba(255,255,255,
 
     <!-- Bottom Actions: Back to Website & Logout -->
     <div class="px-3 py-2.5 border-t border-white/10 flex-shrink-0 space-y-1 bg-black/20">
-        <a href="profile.php"
+        <a href="profile"
            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all hover:bg-white/10"
            style="color:rgba(255,255,255,0.7)">
             <span class="material-symbols-outlined text-[18px]">account_circle</span>
             <span>My Profile & Password</span>
         </a>
-        <a href="../index.php"
+        <a href="../"
            class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all hover:bg-white/10"
            style="color:rgba(255,255,255,0.7)">
             <span class="material-symbols-outlined text-[18px]">public</span>

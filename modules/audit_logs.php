@@ -4,7 +4,7 @@ require_once '../includes/config.php';
 
 $uid = $_SESSION['user_id'] ?? null;
 if (!$uid || !has_permission($pdo, $uid, 'manage_roles')) {
-    header("Location: dashboard.php?error=access_denied"); exit;
+    header("Location: dashboard?error=access_denied"); exit;
 }
 
 $logs = $pdo->query("

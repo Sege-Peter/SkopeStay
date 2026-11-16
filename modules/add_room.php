@@ -14,7 +14,7 @@ include '../includes/head.php';
 
     <!-- Header -->
     <div class="flex items-center gap-4 mb-6">
-        <a href="rooms.php" class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary/10 hover:text-primary transition-colors">
+        <a href="rooms" class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary/10 hover:text-primary transition-colors">
             <span class="material-symbols-outlined text-[20px]">arrow_back</span>
         </a>
         <div>
@@ -260,7 +260,7 @@ include '../includes/head.php';
 
         <!-- Actions Sticky Bar -->
         <div class="sticky bottom-4 z-50 bg-white/90 backdrop-blur-md rounded-2xl p-3 border border-outline-variant/30 shadow-[0_-10px_40px_rgba(0,0,0,0.05)] flex flex-wrap justify-between items-center gap-3">
-            <a href="rooms.php" class="px-4 py-2.5 rounded-xl font-bold text-sm text-error hover:bg-error-container transition-colors">Cancel</a>
+            <a href="rooms" class="px-4 py-2.5 rounded-xl font-bold text-sm text-error hover:bg-error-container transition-colors">Cancel</a>
             <div class="flex flex-wrap gap-2">
                 <button type="button" class="px-4 py-2.5 rounded-xl font-bold text-sm text-primary border border-primary hover:bg-primary/5 transition-colors">Preview Room</button>
                 <button type="submit" name="action" value="save_another" class="px-4 py-2.5 rounded-xl font-bold text-sm text-on-surface bg-surface-container hover:bg-surface-container-high transition-colors">Save & Add Another</button>
@@ -401,7 +401,7 @@ include '../includes/head.php';
                     if(actionType === 'save_another') {
                         location.reload();
                     } else {
-                        window.location.href = 'rooms.php';
+                        window.location.href = 'rooms';
                     }
                 });
             } else {

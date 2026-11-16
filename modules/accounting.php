@@ -16,7 +16,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         try {
             $stmt = $pdo->prepare("INSERT INTO chart_of_accounts (account_code, account_name, account_type, balance, status) VALUES (?,?,?,?, 'Active')");
             $stmt->execute([$code, $name, $type, $initial_balance]);
-            header("Location: accounting.php?tab=coa&msg=account_added");
+            header("Location: accounting?tab=coa&msg=account_added");
             exit;
         } catch (Exception $e) {
             $error_msg = "Error adding account: " . $e->getMessage();
@@ -48,7 +48,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             $pdo->prepare("UPDATE chart_of_accounts SET balance = balance + ? WHERE id = ?")->execute([$change, $account_id]);
 
             $pdo->commit();
-            header("Location: accounting.php?tab=ledger&msg=entry_posted");
+            header("Location: accounting?tab=ledger&msg=entry_posted");
             exit;
         } catch (Exception $e) {
             $pdo->rollBack();
