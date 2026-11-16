@@ -15,8 +15,8 @@ $days = (int)TRIAL_DAYS;
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SkopeStay · Hotel management software for Kenya · <?= $days ?>-day free trial</title>
-    <meta name="description" content="Run your hotel from one place: your own booking website, front desk, restaurant POS, events, stock and accounts. M-Pesa ready. Start a <?= $days ?>-day free trial, no card needed.">
+    <title>SkopeStay · Hotel management system for Kenyan hotels · <?= $days ?>-day free trial</title>
+    <meta name="description" content="Stop losing bookings and cash to paper records. SkopeStay gives your hotel a booking website, front desk, restaurant POS, stock and accounts in one system. Free for <?= $days ?> days.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="<?= pf_e($canon) ?>">
     <meta name="theme-color" content="#0f172a">
@@ -50,12 +50,13 @@ $days = (int)TRIAL_DAYS;
     <div class="wrap nav-in">
         <a class="logo" href="<?= pf_e(pf_url()) ?>"><span class="logo-badge">S</span><span>Skope<b>Stay</b></span></a>
         <nav class="nav-links">
+            <a href="#why">Why a system</a>
             <a href="#features">Features</a>
             <a href="#how">How it works</a>
             <a href="#faq">FAQ</a>
             <a href="<?= pf_e(pf_url('h/' . DEMO_SLUG . '/')) ?>">Live demo</a>
             <a href="#signin" class="nav-signin">Sign in</a>
-            <a class="btn btn-sm" href="#start">Start free trial</a>
+            <a class="btn btn-sm" href="#start">Create yours today</a>
         </nav>
     </div>
 </header>
@@ -63,11 +64,11 @@ $days = (int)TRIAL_DAYS;
 <section class="hero">
     <div class="wrap hero-grid">
         <div>
-            <p class="eyebrow">Hotel management software · Made in Kenya</p>
-            <h1>Your hotel, online and organised in <span>one afternoon</span>.</h1>
-            <p class="lead">SkopeStay gives your hotel its own booking website and the tools to run it: front desk, rooms, restaurant POS, events, stock and accounts. Your name, your logo, your colours.</p>
+            <p class="eyebrow">Hotel management system · Made in Kenya</p>
+            <h1>Stop running your hotel on paper. <span>Run it on SkopeStay.</span></h1>
+            <p class="lead">Every booking, every shilling, every room and every plate in one place you can check from your phone. Your own booking website included. Set up in minutes, free for <?= $days ?> days.</p>
             <div class="cta-row">
-                <a class="btn btn-lg" href="#start">Start your <?= $days ?>-day free trial</a>
+                <a class="btn btn-lg" href="#start">Create your hotel system today</a>
                 <a class="btn btn-lg btn-ghost" href="<?= pf_e(pf_url('h/' . DEMO_SLUG . '/')) ?>">See a live hotel →</a>
             </div>
             <ul class="ticks-inline">
@@ -90,6 +91,56 @@ $days = (int)TRIAL_DAYS;
     </div>
 </section>
 
+<section class="section pain" id="why">
+    <div class="wrap">
+        <div class="head"><p class="eyebrow">The hidden cost of paper and spreadsheets</p><h2>Is your hotel losing money you never see?</h2>
+            <p class="muted">Hotels without a system rarely lose money in one big mistake. They lose it a little every day, in places nobody is looking.</p></div>
+        <div class="grid3">
+            <div class="painc"><span class="pi">✕</span><h3>Double bookings &amp; lost reservations</h3><p>Two guests, one room, an angry review. Or a booking written on a slip of paper that never reached the front desk.</p></div>
+            <div class="painc"><span class="pi">✕</span><h3>Cash that never reaches the till</h3><p>Rooms let "off the books", bar and restaurant sales not recorded, discounts nobody approved. Without records you cannot even tell.</p></div>
+            <div class="painc"><span class="pi">✕</span><h3>Empty rooms while guests search online</h3><p>Travellers book where they can see rooms, prices and availability at midnight. If they cannot book you, they book someone else.</p></div>
+            <div class="painc"><span class="pi">✕</span><h3>Stock that quietly disappears</h3><p>Food, drinks, linen and toiletries leave the store with no trail, and you only notice when the supplier bill arrives.</p></div>
+            <div class="painc"><span class="pi">✕</span><h3>Days lost to month-end reports</h3><p>Adding up receipt books and exercise books to find out whether you made money last month, weeks too late to act.</p></div>
+            <div class="painc"><span class="pi">✕</span><h3>No idea what happens when you are away</h3><p>Every evening ends with phone calls: how many rooms are taken, how much came in, who checked out without paying?</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section alt" id="benefits">
+    <div class="wrap">
+        <div class="head"><p class="eyebrow">Why every hotel needs a management system</p><h2>Control, visibility and more bookings.</h2>
+            <p class="muted">A hotel management system is not about computers. It is about knowing exactly what is happening in your business, and growing it.</p></div>
+        <div class="benefits">
+            <div class="ben"><b>01</b><div><h3>Take more direct bookings</h3><p>Your own website shows real rooms, prices and availability 24/7. Guests book you directly, with no agent commission and no phone tag.</p></div></div>
+            <div class="ben"><b>02</b><div><h3>Every shilling accounted for</h3><p>Rooms, restaurant, events and pool all post to one set of books. Every payment, refund and discount is recorded with who did it and when.</p></div></div>
+            <div class="ben"><b>03</b><div><h3>A smoother stay for every guest</h3><p>Fast check-in, the right room ready on time, accurate bills and printed receipts. Happy guests come back and tell their friends.</p></div></div>
+            <div class="ben"><b>04</b><div><h3>Decisions based on facts</h3><p>Occupancy, revenue, best-selling dishes and low stock on one live dashboard. See what works and fix what does not this week, not next quarter.</p></div></div>
+            <div class="ben"><b>05</b><div><h3>Staff you can trust and track</h3><p>Each person has their own login and only the access their job needs. A full audit trail shows who changed what.</p></div></div>
+            <div class="ben"><b>06</b><div><h3>Run it from anywhere</h3><p>Check today's arrivals, sales and occupancy from your phone, whether you are upstairs, in town or abroad.</p></div></div>
+        </div>
+
+        <div class="compare">
+            <div class="cmp cmp-bad"><h3>Without a system</h3><ul>
+                <li>Bookings in notebooks, WhatsApp and memory</li>
+                <li>Room status shouted across the corridor</li>
+                <li>Restaurant bills on paper, totals done by hand</li>
+                <li>Stock counted only when something runs out</li>
+                <li>Profit known weeks after the month ends</li>
+                <li>Guests can only book by phone in office hours</li>
+            </ul></div>
+            <div class="cmp cmp-good"><h3>With SkopeStay</h3><ul>
+                <li>Every booking in one calendar, no double bookings</li>
+                <li>Live room board: available, occupied, cleaning</li>
+                <li>POS orders sent to the kitchen, bills that add up</li>
+                <li>Low-stock alerts and purchase orders on record</li>
+                <li>Revenue and occupancy on a live dashboard</li>
+                <li>Your own website taking bookings day and night</li>
+            </ul></div>
+        </div>
+        <div class="cta-center"><a class="btn btn-lg" href="#start">Create yours today · free for <?= $days ?> days</a></div>
+    </div>
+</section>
+
 <section class="section" id="features">
     <div class="wrap">
         <div class="head"><p class="eyebrow">Everything in one system</p><h2>Built for how hotels really run.</h2></div>
@@ -108,6 +159,16 @@ $days = (int)TRIAL_DAYS;
     </div>
 </section>
 
+<section class="section who">
+    <div class="wrap">
+        <div class="head"><p class="eyebrow">Built for Kenyan hospitality</p><h2>Whatever you run, run it better.</h2></div>
+        <div class="who-grid">
+            <span>Hotels</span><span>Resorts</span><span>Safari lodges &amp; camps</span><span>Guest houses</span><span>Boutique stays</span><span>Conference centres</span><span>Beach cottages</span><span>Restaurants with rooms</span>
+        </div>
+        <p class="muted" style="text-align:center;margin-top:1.2rem">Small or large, use only the parts you need: switch the restaurant, events or pool off in Settings.</p>
+    </div>
+</section>
+
 <section class="section alt" id="how">
     <div class="wrap">
         <div class="head"><p class="eyebrow">How the trial works</p><h2>Live today. Decide in <?= $days ?> days.</h2></div>
@@ -123,7 +184,7 @@ $days = (int)TRIAL_DAYS;
     <div class="wrap start-grid">
         <div>
             <p class="eyebrow">Free for <?= $days ?> days</p>
-            <h2>Create your hotel account</h2>
+            <h2>Create your hotel system today</h2>
             <p class="muted">No card, no commitment. After the trial your data is kept safe; activate a plan whenever you are ready.</p>
             <ul class="ticks">
                 <li>Website at <code><?= pf_e(preg_replace('#^https?://#', '', $origin)) ?>/h/<em>your-hotel</em></code></li>
@@ -178,6 +239,13 @@ $days = (int)TRIAL_DAYS;
             <details><summary>Do I need to install anything?</summary><p>No. SkopeStay runs in the browser on computers, tablets and phones.</p></details>
             <details><summary>Can my staff have their own logins?</summary><p>Yes. Add receptionists, waiters, chefs, accountants and managers, each with access to only the parts they need.</p></details>
         </div>
+    </div>
+</section>
+
+<section class="final-cta">
+    <div class="wrap final-in">
+        <div><h2>Every day on paper costs you bookings and money.</h2><p>Set up your hotel on SkopeStay in a few minutes and see the difference this week.</p></div>
+        <a class="btn btn-lg" href="#start">Create yours today, free</a>
     </div>
 </section>
 
