@@ -11,7 +11,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const OUT = path.join(ROOT, 'assets', 'img', 'og');
+// node tools/og-images.js [hotel-slug]  (cards for the hotel whose database is the local default; demo by default)
+const OUT = path.join(ROOT, 'assets', 'img', 'og', process.argv[2] || 'demo');
 const PHP = process.env.PHP || 'C:/xampp/php/php.exe';
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const puppeteer = require(process.env.PUPPETEER_CORE || 'C:/Users/HomePC/projects/tw-build/node_modules/puppeteer-core');

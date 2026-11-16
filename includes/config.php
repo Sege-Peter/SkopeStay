@@ -11,9 +11,27 @@ defined('DB_NAME') || define('DB_NAME', 'skopestay');
 // Public address for canonical links, sitemap and link previews (set in config.local.php on a server)
 defined('SITE_URL') || define('SITE_URL', '');
 
+// Multi-hotel: pick the hotel from the /h/<slug> address (see includes/tenant.php)
+require_once __DIR__ . '/tenant.php';
 try {
+    $tenant_db = tenant_boot();
+    if ($tenant_db === '') {
+        // Platform pages: product site, free-trial sign-up and the owner console
+        $pdo = platform_pdo();
+        if (session_status() === PHP_SESSION_NONE) {
+            session_name('SSPLATFORM');
+            session_set_cookie_params(['path' => app_base_path() . '/', 'httponly' => true, 'samesite' => 'Lax',
+                'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')]);
+            session_start();
+        }
+        if (PHP_SAPI !== 'cli' && preg_match('#/index\.php$#', str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? ''))) {
+            require __DIR__ . '/../platform/landing.php';
+            exit;
+        }
+        return; // platform scripts carry on with $pdo = the platform database
+    }
     $pdo = new PDO(
-        "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4",
+        "mysql:host=" . DB_HOST . ";dbname=" . $tenant_db . ";charset=utf8mb4",
         DB_USER,
         DB_PASS
     );

@@ -21,3 +21,6 @@ assets/uploads/branding/*
 
 # Server-specific database login
 includes/config.local.php
+
+# Each hotel's own uploads (created at runtime)
+assets/uploads/h/

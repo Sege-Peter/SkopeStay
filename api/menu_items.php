@@ -3,7 +3,8 @@ header('Content-Type: application/json');
 require_once '../includes/config.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
-$upload_dir = '../assets/uploads/menu/';
+$upload_dir = '../' . tenant_upload_rel('menu');
+if (!is_dir($upload_dir)) @mkdir($upload_dir, 0755, true);
 
 function respond($success, $message, $extra = []) {
     echo json_encode(array_merge(['success' => $success, 'message' => $message], $extra));
@@ -32,12 +33,12 @@ function handle_image_upload($field, $upload_dir, $old_url = '') {
     }
 
     // Delete old image if it was one we uploaded
-    if (!empty($old_url) && strpos($old_url, '/assets/uploads/menu/') !== false) {
-        $old_path = '../' . ltrim(parse_url($old_url, PHP_URL_PATH), '/');
+    if (!empty($old_url) && strpos($old_url, tenant_upload_rel('menu')) === 0 && strpos($old_url, '..') === false) {
+        $old_path = '../' . $old_url;
         if (file_exists($old_path)) @unlink($old_path);
     }
 
-    return '/skopestay/assets/uploads/menu/' . $filename;
+    return tenant_upload_rel('menu') . $filename;
 }
 
 // Allow PUT-via-POST (for multipart form data with file upload on edit)
@@ -133,7 +134,7 @@ try {
             $pdo->prepare("DELETE FROM restaurant_items WHERE id=?")->execute([$id]);
 
             // Clean up uploaded image
-            if (!empty($old) && strpos($old, '/assets/uploads/menu/') !== false) {
+            if (!empty($old) && strpos($old, tenant_upload_rel('menu')) === 0) {
                 $path = '../' . ltrim(parse_url($old, PHP_URL_PATH), '/');
                 if (file_exists($path)) @unlink($path);
             }

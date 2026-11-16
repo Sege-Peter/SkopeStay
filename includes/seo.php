@@ -8,13 +8,10 @@
 /** Public origin, e.g. https://home.skopedigital.co.ke. SITE_URL (includes/config.local.php) on a server. */
 function seo_origin(): string
 {
-    if (defined('SITE_URL') && SITE_URL !== '') return rtrim(SITE_URL, '/');
+    if (defined('SITE_URL') && SITE_URL !== '') return rtrim(SITE_URL, '/') . (function_exists('tenant_base') ? tenant_base() : '');
     $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (int)($_SERVER['SERVER_PORT'] ?? 0) === 443;
     $host = preg_replace('/[^a-z0-9.:\-\[\]]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
-    // Local copy lives in a sub-folder (http://localhost/SkopeStay)
-    $dir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
-    $dir = preg_replace('#/(modules|auth|api)$#', '', $dir);
-    return ($https ? 'https://' : 'http://') . $host . $dir;
+    return ($https ? 'https://' : 'http://') . $host . (function_exists('tenant_base') ? tenant_base() : '');
 }
 
 /** Absolute URL for a site path such as 'about' or '' (home). */
@@ -26,13 +23,21 @@ function seo_url(string $path = ''): string
 /** Absolute URL of a link-preview image (falls back to the home card, then the logo). */
 function seo_image(string $name = 'home'): array
 {
+    // Branded cards per hotel live in assets/img/og/<slug>/ (tools/og-images.js)
+    $slug = function_exists('tenant') && tenant() ? tenant()['slug'] : 'demo';
     foreach ([$name, 'home'] as $n) {
-        $rel = 'assets/img/og/' . preg_replace('/[^a-z0-9-]/', '', $n) . '.jpg';
+        $rel = 'assets/img/og/' . $slug . '/' . preg_replace('/[^a-z0-9-]/', '', $n) . '.jpg';
         $file = __DIR__ . '/../' . $rel;
-        if (is_file($file)) return ['url' => seo_url($rel) . '?v=' . filemtime($file), 'width' => 1200, 'height' => 630];
+        if (is_file($file)) {
+            return ['url' => seo_url($rel) . '?v=' . filemtime($file), 'width' => 1200, 'height' => 630];
+        }
     }
-    $logo = brand_logo_url();
-    return ['url' => preg_match('#^https?://#', $logo) ? $logo : seo_url(ltrim($logo, './')), 'width' => null, 'height' => null];
+    // No card yet: the hotel's own logo if uploaded, otherwise the resort photo used on the website
+    $logo = brand('logo_url');
+    if ($logo !== '' && strpos($logo, 'assets/uploads/') === 0) {
+        return ['url' => seo_url($logo), 'width' => null, 'height' => null];
+    }
+    return ['url' => 'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&h=630&auto=format&fit=crop', 'width' => 1200, 'height' => 630];
 }
 
 /** Absolute URL of the property's logo (for structured data). */

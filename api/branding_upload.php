@@ -64,7 +64,7 @@ if ($allowed[$mime] !== 'ico' && @getimagesize($file['tmp_name']) === false) {
     exit;
 }
 
-$dir = __DIR__ . '/../assets/uploads/branding';
+$dir = __DIR__ . '/../' . rtrim(tenant_upload_rel('branding'), '/');
 if (!is_dir($dir)) mkdir($dir, 0755, true);
 $name = $kind . '-' . date('Ymd-His') . '-' . bin2hex(random_bytes(4)) . '.' . $allowed[$mime];
 if (!move_uploaded_file($file['tmp_name'], "$dir/$name")) {
@@ -72,7 +72,7 @@ if (!move_uploaded_file($file['tmp_name'], "$dir/$name")) {
     exit;
 }
 
-$rel = 'assets/uploads/branding/' . $name;
+$rel = tenant_upload_rel('branding') . $name;
 $save->execute([$cfg['setting'], $rel]);
 if ($kind === 'logo') {
     // Uploading a logo implies the admin wants to see it

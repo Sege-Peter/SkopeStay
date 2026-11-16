@@ -284,6 +284,11 @@ $allow_signup = get_setting($pdo, 'allow_public_signup', '0') === '1';
                 <div class="mb-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold flex items-center gap-1.5">
                     <span class="material-symbols-outlined text-[16px]">schedule</span> You were signed out after a period of inactivity.
                 </div>
+                <?php elseif (isset($_GET['welcome'])): ?>
+                <div class="mb-3 px-3 py-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[12px] font-semibold flex items-start gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">celebration</span>
+                    <span>Your hotel is ready! Sign in with the username and password you just chose<?= function_exists('tenant') && tenant() && tenant()['state'] === 'trial' ? '. Your free trial runs for ' . (int)tenant()['days_left'] . ' days' : '' ?>. Bookmark this page: it is your staff sign-in.</span>
+                </div>
                 <?php elseif ($reason === 'disabled'): ?>
                 <div class="mb-3 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold flex items-center gap-1.5">
                     <span class="material-symbols-outlined text-[16px]">block</span> This account has been deactivated. Contact your administrator.
@@ -321,6 +326,7 @@ $allow_signup = get_setting($pdo, 'allow_public_signup', '0') === '1';
                             </div>
                             <input type="text" 
                                    id="username" 
+                                   value="<?= e(preg_replace('/[^a-z0-9._]/', '', strtolower((string)($_GET['u'] ?? '')))) ?>"
                                    name="username" 
                                    required 
                                    autocomplete="username"

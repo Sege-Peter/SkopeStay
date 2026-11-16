@@ -19,6 +19,13 @@ if (strpos($current_username, ' ') !== false) {
 $can_settings = $user_id && has_permission($pdo, $user_id, 'settings_manage');
 ?>
 <!-- TopNavBar -->
+<?php if (function_exists('tenant') && tenant() && tenant()['state'] === 'trial'): $tl = (int)tenant()['days_left']; ?>
+<div class="w-full bg-sky-600 text-white text-xs sm:text-sm px-4 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+    <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+    <span><b>Free trial:</b> <?= $tl ?> day<?= $tl === 1 ? '' : 's' ?> left (ends <?= e(date('j M', tenant()['ends'])) ?>). Your website and data stay as they are when you activate.</span>
+    <a class="underline font-bold" href="mailto:<?= e(PLATFORM_BILLING_EMAIL) ?>?subject=<?= rawurlencode('Activate SkopeStay: ' . tenant()['name'] . ' (' . tenant()['slug'] . ')') ?>">Activate now</a>
+</div>
+<?php endif; ?>
 <header class="flex justify-between items-center w-full px-4 md:px-6 h-16 sticky top-0 z-40 bg-surface-container-lowest/90 backdrop-blur border-b border-outline-variant/40 transition-colors duration-300">
     <div class="flex items-center gap-3 min-w-0 flex-1">
         <!-- Hamburger Menu (Mobile Only) -->

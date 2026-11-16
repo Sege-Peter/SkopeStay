@@ -1,22 +1,17 @@
 <?php
-// Served as /sitemap.xml (see .htaccess): the public pages of the property website
+// Served as /sitemap.xml (see .htaccess): the SkopeStay product page and the public pages of every
+// hotel that is live (on trial or active). A hotel's own /h/<slug>/sitemap.xml lists just that hotel.
 require __DIR__ . '/includes/config.php';
 header('Content-Type: application/xml; charset=utf-8');
-$pages = [
-    ['', '1.0', 'daily', 'index.php', 'home'],
-    ['about', '0.7', 'monthly', 'about.php', 'about'],
-    ['careers', '0.6', 'weekly', 'careers.php', 'careers'],
-    ['apply', '0.4', 'monthly', 'apply.php', null],
-    ['privacy', '0.2', 'yearly', 'privacy.php', null],
-    ['terms', '0.2', 'yearly', 'terms.php', null],
-];
+$origin = (defined('SITE_URL') && SITE_URL !== '') ? rtrim(SITE_URL, '/') : ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://') . preg_replace('/[^a-z0-9.:\-]/i', '', $_SERVER['HTTP_HOST'] ?? 'localhost') . app_base_path());
+$pages = [['', '1.0', 'daily'], ['about', '0.7', 'monthly'], ['careers', '0.5', 'weekly'], ['apply', '0.3', 'monthly'], ['privacy', '0.2', 'yearly'], ['terms', '0.2', 'yearly']];
+$hotels = tenant() ? [tenant()] : array_filter(platform_pdo()->query('SELECT *, UNIX_TIMESTAMP(trial_ends_at) AS trial_end_ts, UNIX_TIMESTAMP(paid_until) AS paid_until_ts FROM hotels ORDER BY id')->fetchAll(), fn($h) => in_array(tenant_state($h)['state'], ['trial', 'active'], true));
 $x = fn($v) => htmlspecialchars((string)$v, ENT_XML1 | ENT_QUOTES, 'UTF-8');
-echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
-foreach ($pages as [$path, $prio, $freq, $file, $img]) {
-    echo '  <url><loc>' . $x(seo_url($path)) . '</loc><lastmod>' . date('Y-m-d', filemtime(__DIR__ . '/' . $file)) . '</lastmod>'
-        . '<changefreq>' . $freq . '</changefreq><priority>' . $prio . '</priority>';
-    if ($img) echo '<image:image><image:loc>' . $x(seo_image($img)['url']) . '</image:loc><image:title>' . $x(brand('hotel_name')) . '</image:title></image:image>';
-    echo "</url>\n";
+echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
+if (!tenant()) echo '  <url><loc>' . $x($origin . '/') . "</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n";
+foreach ($hotels as $h) {
+    foreach ($pages as [$path, $prio, $freq]) {
+        echo '  <url><loc>' . $x($origin . '/h/' . $h['slug'] . '/' . $path) . '</loc><changefreq>' . $freq . '</changefreq><priority>' . $prio . "</priority></url>\n";
+    }
 }
 echo "</urlset>\n";

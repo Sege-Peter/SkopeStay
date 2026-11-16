@@ -87,7 +87,7 @@ try {
             $room_id = $pdo->lastInsertId();
 
             // Handle Image Uploads
-            $upload_dir = '../assets/uploads/rooms/';
+            $upload_dir = '../' . tenant_upload_rel('rooms');
             if (!is_dir($upload_dir)) {
                 mkdir($upload_dir, 0777, true);
             }
@@ -109,7 +109,7 @@ try {
                         $dest = $upload_dir . $new_name;
                         
                         if (move_uploaded_file($tmp_name, $dest)) {
-                            $db_path = 'assets/uploads/rooms/' . $new_name;
+                            $db_path = tenant_upload_rel('rooms') . $new_name;
                             $is_primary = ($i === $primary_index) ? 1 : 0;
                             
                             $img_stmt = $pdo->prepare("INSERT INTO room_images (room_id, image_path, is_primary) VALUES (?, ?, ?)");
