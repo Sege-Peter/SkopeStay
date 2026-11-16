@@ -426,7 +426,7 @@ $allow_signup = get_setting($pdo, 'allow_public_signup', '0') === '1';
         if (demoBtn) demoBtn.addEventListener('click', () => {
             const userInput = document.getElementById('username');
             userInput.value = 'admin';
-            passInput.value = 'admin123';
+            passInput.value = <?= $show_demo ? "'admin123'" : "''" ?>;
             
             // Visual feedback
             userInput.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50/50');
