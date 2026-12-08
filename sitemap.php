@@ -8,10 +8,12 @@ $pages = [['', '1.0', 'daily'], ['about', '0.7', 'monthly'], ['careers', '0.5', 
 $hotels = tenant() ? [tenant()] : array_filter(platform_pdo()->query('SELECT *, UNIX_TIMESTAMP(trial_ends_at) AS trial_end_ts, UNIX_TIMESTAMP(paid_until) AS paid_until_ts FROM hotels ORDER BY id')->fetchAll(), fn($h) => in_array(tenant_state($h)['state'], ['trial', 'active'], true));
 $x = fn($v) => htmlspecialchars((string)$v, ENT_XML1 | ENT_QUOTES, 'UTF-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
-if (!tenant()) echo '  <url><loc>' . $x($origin . '/') . "</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n";
+// lastmod = when the page's own file last changed
+$mod = fn($file) => is_file(__DIR__ . '/' . $file) ? '<lastmod>' . date('Y-m-d', filemtime(__DIR__ . '/' . $file)) . '</lastmod>' : '';
+if (!tenant()) echo '  <url><loc>' . $x($origin . '/') . '</loc>' . $mod('platform/landing.php') . "<changefreq>weekly</changefreq><priority>1.0</priority></url>\n";
 foreach ($hotels as $h) {
     foreach ($pages as [$path, $prio, $freq]) {
-        echo '  <url><loc>' . $x($origin . '/h/' . $h['slug'] . '/' . $path) . '</loc><changefreq>' . $freq . '</changefreq><priority>' . $prio . "</priority></url>\n";
+        echo '  <url><loc>' . $x($origin . '/h/' . $h['slug'] . '/' . $path) . '</loc>' . $mod(($path ?: 'index') . '.php') . '<changefreq>' . $freq . '</changefreq><priority>' . $prio . "</priority></url>\n";
     }
 }
 echo "</urlset>\n";

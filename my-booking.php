@@ -8,7 +8,7 @@ $reception = get_setting($pdo, 'contact_phone', '');
 <head>
     <title>My booking | <?= e(brand('hotel_name')) ?></title>
 <?php
-$seo = ['title' => 'My booking | ' . brand('hotel_name'), 'description' => 'View your booking ticket or cancel a booking at ' . brand('hotel_name') . '.', 'path' => 'my-booking', 'noindex' => true];
+$seo = ['title' => 'My booking | ' . brand('hotel_name'), 'description' => 'View your booking ticket or cancel a booking at ' . brand('hotel_name') . '.', 'path' => 'my-booking', 'image' => 'my-booking', 'noindex' => true];
 include 'includes/public_head.php'; ?>
     <link rel="stylesheet" href="<?= asset_url('assets/css/booking.css') ?>?v=1">
 </head>

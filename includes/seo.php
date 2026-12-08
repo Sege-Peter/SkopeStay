@@ -190,6 +190,12 @@ function seo_hotel_jsonld(): array
         'amenityFeature' => array_map(fn($a) => ['@type' => 'LocationFeatureSpecification', 'name' => $a, 'value' => true], $amenities),
         'makesOffer' => $offers ?: null,
         'sameAs' => seo_same_as() ?: null,
+        // Lets search engines show a "Book" action that opens the booking sheet
+        'potentialAction' => [
+            '@type' => 'ReserveAction',
+            'target' => ['@type' => 'EntryPoint', 'urlTemplate' => seo_url('?book=true'), 'actionPlatform' => ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform']],
+            'result' => ['@type' => 'LodgingReservation', 'name' => 'Room booking'],
+        ],
     ];
     return array_filter($hotel, fn($v) => $v !== null && $v !== []);
 }

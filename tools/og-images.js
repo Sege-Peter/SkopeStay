@@ -41,14 +41,15 @@ const IMG = id => `https://images.unsplash.com/${id}?q=80&w=1400&auto=format&fit
 const cards = {
     home: {
         photo: IMG('photo-1566073771259-6a8506099945'),
-        eyebrow: data.stars ? '★'.repeat(Math.min(5, data.stars)) + '  Resort & suites' : 'Resort & suites',
+        eyebrow: 'Time to unwind',
         title: data.name,
         sub: data.tagline,
-        chips: [place, fromPrice && `Suites from ${fromPrice}`, 'Book direct online'].filter(Boolean),
+        chips: [place, fromPrice && `Suites from ${fromPrice}`].filter(Boolean),
     },
     about: {
         photo: IMG('photo-1566073771259-6a8506099945'),
         eyebrow: 'Our story',
+        cta: 'Discover more',
         title: `About ${data.word1}${data.word2}`,
         sub: 'Luxury suites, fine dining, events and leisure, run with care by our team.',
         chips: [place, 'Best direct rate'].filter(Boolean),
@@ -56,28 +57,39 @@ const cards = {
     careers: {
         photo: IMG('photo-1600880292203-757bb62b4baf'),
         eyebrow: 'Join the team',
+        cta: 'Apply online',
         title: `Careers at ${data.word1}${data.word2}`,
         sub: 'Build your career in hospitality with training, growth and a team that cares.',
         chips: [place, 'Open applications'].filter(Boolean),
     },
+    'my-booking': {
+        photo: IMG('photo-1582719478250-c89cae4dc85b'),
+        eyebrow: 'Your stay, sorted',
+        cta: 'Open my booking',
+        title: 'My booking',
+        sub: 'View your booking ticket with its QR code, or cancel online in a few taps.',
+        chips: ['Show the QR at reception', 'Book direct online'],
+    },
 };
 
 const html = c => `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
   *{margin:0;box-sizing:border-box}
-  body{width:1200px;height:630px;overflow:hidden;font-family:Poppins,sans-serif;background:${data.primary};color:#fff;position:relative}
+  body{width:1200px;height:630px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;background:${data.primary};color:#fff;position:relative}
   .photo{position:absolute;inset:0;background:url('${c.photo}') center/cover}
-  .shade{position:absolute;inset:0;background:linear-gradient(90deg,${data.primary} 0%,${data.primary}f2 38%,${data.primary}99 62%,${data.primary}33 100%)}
-  .bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:${data.secondary}}
-  .wrap{position:absolute;left:72px;top:64px;bottom:72px;width:700px;display:flex;flex-direction:column}
-  .mark{font:700 34px 'Playfair Display',serif;letter-spacing:-.01em}
-  .mark b{color:${data.secondary};font-weight:700}
-  .eyebrow{margin-top:auto;color:${data.secondary};font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
-  h1{font:700 64px/1.08 'Playfair Display',serif;margin:14px 0 18px;max-width:680px}
-  p{font-size:25px;line-height:1.45;color:rgba(255,255,255,.82);max-width:620px}
-  .chips{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-  .chips span{font-weight:600;font-size:19px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+  .shade{position:absolute;inset:0;background:linear-gradient(90deg,${data.primary} 0%,${data.primary}f0 40%,${data.primary}8c 66%,${data.primary}22 100%),linear-gradient(0deg,${data.primary}b3 0%,transparent 45%)}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:12px;background:${data.secondary}}
+  .wrap{position:absolute;left:72px;top:60px;bottom:70px;width:720px;display:flex;flex-direction:column}
+  .mark{font-weight:800;font-size:34px;letter-spacing:-.02em}
+  .mark b{color:${data.secondary};font-weight:800}
+  .eyebrow{margin-top:auto;color:${data.secondary};font:400 40px 'Kaushan Script',cursive}
+  h1{font-weight:800;font-size:66px;line-height:1.04;letter-spacing:-.03em;margin:8px 0 18px;max-width:700px}
+  p{font-weight:600;font-size:25px;line-height:1.45;color:rgba(255,255,255,.85);max-width:640px}
+  .facts{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+  .facts span{font-weight:700;font-size:21px;display:flex;align-items:center;gap:10px}
+  .facts span::before{content:'';width:12px;height:12px;border-radius:50%;background:${data.secondary}}
+  .cta{position:absolute;right:64px;bottom:62px;background:${data.secondary};color:#0B132B;font-weight:800;font-size:24px;padding:18px 30px;border-radius:16px;box-shadow:0 16px 30px -12px rgba(0,0,0,.45)}
 </style></head><body>
 <div class="photo"></div><div class="shade"></div><div class="bar"></div>
 <div class="wrap">
@@ -85,8 +97,10 @@ const html = c => `<!doctype html><html><head><meta charset="utf-8">
   <div class="eyebrow">${esc(c.eyebrow)}</div>
   <h1>${esc(c.title)}</h1>
   <p>${esc(c.sub)}</p>
-  <div class="chips">${c.chips.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-</div></body></html>`;
+  <div class="facts">${c.chips.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+</div>
+<div class="cta">${esc(c.cta || 'Book direct')}</div>
+</body></html>`;
 
 (async () => {
     fs.mkdirSync(OUT, { recursive: true });
