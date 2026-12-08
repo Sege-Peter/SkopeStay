@@ -23,6 +23,7 @@ $last_changes = $pdo->query("SELECT a.details, a.created_at, u.username FROM aud
                              WHERE a.module = 'Settings' ORDER BY a.id DESC LIMIT 6")->fetchAll();
 
 $presets = [
+    'royal_amber'       => ['Royal Blue & Amber', 'Bright, modern and welcoming', '#0B3D91', '#FDB813', '#10B981'],
     'navy_gold'         => ['Luxury Navy & Gold', 'Classic 5-star resort', '#0B132B', '#D4AF37', '#10B981'],
     'emerald_gold'      => ['Royal Emerald & Gold', 'Garden & safari retreat', '#064E3B', '#D4AF37', '#059669'],
     'burgundy_bronze'   => ['Burgundy & Bronze', 'Vineyard & private club', '#4A0E17', '#D97706', '#B45309'],
@@ -384,6 +385,7 @@ include __DIR__ . '/../includes/head.php';
                         <?php
                         field_text('checkin_time', 'Standard check-in time', $s('checkin_time', '14:00'), ['type' => 'time']);
                         field_text('checkout_time', 'Standard check-out time', $s('checkout_time', '11:00'), ['type' => 'time']);
+                        field_text('guest_cancel_hours', 'Online cancellation window (hours)', $s('guest_cancel_hours', '24'), ['type' => 'number', 'attrs' => 'min="0" max="720"', 'help' => 'Guests can cancel an unconfirmed booking from the My booking page up to this many hours before arrival. 0 turns it off.']);
                         ?>
                     </div>
                     <div class="space-y-3 pt-5 border-t border-gray-100 dark:border-gray-800">

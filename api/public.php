@@ -43,6 +43,79 @@ function available_rooms($pdo, $check_in, $check_out, $guests, $room_id = null) 
     return $st->fetchAll();
 }
 
+/** Primary photo per room id (relative to the app root), for the booking cards. */
+function room_photos($pdo, array $ids) {
+    if (!$ids) return [];
+    $in = implode(',', array_fill(0, count($ids), '?'));
+    $st = $pdo->prepare("SELECT room_id, image_path FROM room_images WHERE room_id IN ($in) ORDER BY is_primary DESC, id ASC");
+    $st->execute(array_values($ids));
+    $out = [];
+    foreach ($st->fetchAll() as $row) {
+        if (!isset($out[$row['room_id']])) $out[$row['room_id']] = $row['image_path'];
+    }
+    return $out;
+}
+
+/** Counts failed public attempts per IP; true once the limit is hit inside the window. */
+function public_throttled($pdo, $bucket, $limit = 10, $minutes = 15) {
+    $ip = substr($_SERVER['REMOTE_ADDR'] ?? 'unknown', 0, 45);
+    try {
+        $pdo->prepare("DELETE FROM public_rate_limits WHERE created_at < DATE_SUB(NOW(), INTERVAL 1 DAY)")->execute();
+        $st = $pdo->prepare("SELECT COUNT(*) FROM public_rate_limits WHERE bucket = ? AND ip = ? AND created_at > DATE_SUB(NOW(), INTERVAL ? MINUTE)");
+        $st->execute([$bucket, $ip, $minutes]);
+        return (int)$st->fetchColumn() >= $limit;
+    } catch (Exception $e) {
+        return false;
+    }
+}
+
+function public_note_failure($pdo, $bucket) {
+    try {
+        $pdo->prepare("INSERT INTO public_rate_limits (bucket, ip, created_at) VALUES (?, ?, NOW())")
+            ->execute([$bucket, substr($_SERVER['REMOTE_ADDR'] ?? 'unknown', 0, 45)]);
+    } catch (Exception $e) {}
+}
+
+/** Finds a booking from its printed reference (e.g. #BK-00012 or 12) and the guest email. */
+function find_guest_booking($pdo, $ref, $email) {
+    $ref = strtoupper(trim((string)$ref));
+    if (!preg_match('/(\d{1,10})\s*$/', $ref, $m)) return null;
+    $email = strtolower(trim((string)$email));
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) return null;
+    $st = $pdo->prepare("SELECT b.*, r.room_number, r.type AS room_type FROM bookings b LEFT JOIN rooms r ON r.id = b.room_id
+                         WHERE b.id = ? AND LOWER(b.guest_email) = ?");
+    $st->execute([(int)$m[1], $email]);
+    return $st->fetch() ?: null;
+}
+
+/** The public view of a booking: no internal ids beyond the reference. */
+function guest_booking_view($pdo, array $b) {
+    $prefix = get_setting($pdo, 'booking_prefix', 'BK');
+    $ref = $prefix . '-' . str_pad($b['id'], 5, '0', STR_PAD_LEFT);
+    $in = substr((string)$b['check_in'], 0, 10);
+    $out = $b['check_out'] ? substr((string)$b['check_out'], 0, 10) : null;
+    $nights = $out ? max(1, (int)((strtotime($out) - strtotime($in)) / 86400)) : null;
+    $hours = (int)get_setting($pdo, 'guest_cancel_hours', '24');
+    $checkin_time = get_setting($pdo, 'checkin_time', '14:00');
+    $arrival = strtotime($in . ' ' . $checkin_time);
+    $deadline = $arrival - $hours * 3600;
+    $can_cancel = $b['status'] === 'Pending' && $hours > 0 && time() < $deadline;
+    $type = $b['booking_type'] ?: 'Room';
+    $title = $type === 'Room' && $b['room_type'] ? $b['room_type'] . ' · Room ' . $b['room_number']
+           : ['Hall' => 'Event venue', 'Restaurant' => 'Dining reservation', 'Pool' => 'Pool day pass'][$type] ?? $type;
+    $group = $b['status'] === 'Cancelled' ? 'cancelled'
+           : ($b['status'] === 'CheckedOut' || ($out ?: $in) < date('Y-m-d') ? 'completed' : 'upcoming');
+    return [
+        'ref' => $ref, 'service' => $type, 'title' => $title, 'guest_name' => $b['guest_name'],
+        'check_in' => $in, 'check_out' => $out, 'nights' => $nights, 'guests' => $b['guests'] !== null ? (int)$b['guests'] : null,
+        'total' => (float)$b['total_amount'], 'status' => $b['status'], 'group' => $group,
+        'booked_on' => substr((string)$b['created_at'], 0, 10),
+        'can_cancel' => $can_cancel, 'cancel_by' => $hours > 0 ? date('Y-m-d H:i', $deadline) : null,
+        'cancel_reason' => $b['cancel_reason'] ?? null, 'checkin_time' => $checkin_time,
+        'checkout_time' => get_setting($pdo, 'checkout_time', '11:00'),
+    ];
+}
+
 try {
     if ($method === 'POST') {
         $data = json_decode(file_get_contents('php://input'), true) ?: [];
@@ -62,8 +135,15 @@ try {
 
             $options = [];
             if ($service === 'Room') {
-                foreach (available_rooms($pdo, $check_in, $check_out, $guests) as $r) {
-                    $options[] = ['id' => $r['id'], 'name' => $r['type'] . ' - Room ' . $r['room_number'], 'total_price' => $r['price'] * $nights, 'description' => $r['features']];
+                $rooms = available_rooms($pdo, $check_in, $check_out, $guests);
+                $photos = room_photos($pdo, array_column($rooms, 'id'));
+                foreach ($rooms as $r) {
+                    $options[] = [
+                        'id' => $r['id'], 'name' => $r['type'] . ' - Room ' . $r['room_number'], 'type' => $r['type'],
+                        'room_number' => $r['room_number'], 'nightly' => (float)$r['price'], 'nights' => $nights,
+                        'capacity' => (int)$r['max_occupancy'], 'image' => $photos[$r['id']] ?? null,
+                        'total_price' => $r['price'] * $nights, 'description' => $r['features'],
+                    ];
                 }
             } elseif ($service === 'Hall') {
                 $stmt = $pdo->prepare("SELECT id, name, (daily_rate * ?) as total_price, amenities as description FROM halls WHERE status='Available' LIMIT 10");
@@ -133,10 +213,10 @@ try {
             }
 
             $stmt = $pdo->prepare(
-                "INSERT INTO bookings (room_id, guest_name, guest_email, guest_phone, booking_type, check_in, check_out, total_amount, status)
-                 VALUES (?,?,?,?,?,?,?,?, 'Pending')"
+                "INSERT INTO bookings (room_id, guest_name, guest_email, guest_phone, booking_type, check_in, check_out, total_amount, status, guests)
+                 VALUES (?,?,?,?,?,?,?,?, 'Pending', ?)"
             );
-            $stmt->execute([$room_id, $guest_name, $email, $phone, $service, $check_in, $check_out, $total]);
+            $stmt->execute([$room_id, $guest_name, $email, $phone, $service, $check_in, $check_out, $total, $guests]);
 
             $booking_id = $pdo->lastInsertId();
             $ref = '#' . get_setting($pdo, 'booking_prefix', 'BK') . '-' . str_pad($booking_id, 5, '0', STR_PAD_LEFT);
@@ -149,7 +229,47 @@ try {
                 'ref'        => $ref,
                 'total'      => $total,
                 'nights'     => $nights,
+                'cancel_hours' => (int)get_setting($pdo, 'guest_cancel_hours', '24'),
+                'can_cancel' => (int)get_setting($pdo, 'guest_cancel_hours', '24') > 0
+                    && time() < strtotime($check_in . ' ' . get_setting($pdo, 'checkin_time', '14:00')) - (int)get_setting($pdo, 'guest_cancel_hours', '24') * 3600,
             ]);
+        }
+
+        // ── Guest self-service: look up a booking by reference + email ───────
+        elseif ($action === 'lookup_booking' || $action === 'cancel_booking') {
+            if (public_throttled($pdo, 'booking_lookup')) {
+                echo json_encode(['success' => false, 'message' => 'Too many attempts. Please wait 15 minutes or contact reception.']);
+                exit;
+            }
+            $b = find_guest_booking($pdo, $data['ref'] ?? '', $data['email'] ?? '');
+            if (!$b) {
+                public_note_failure($pdo, 'booking_lookup');
+                echo json_encode(['success' => false, 'message' => 'We could not find a booking with that reference and email.']);
+                exit;
+            }
+            $view = guest_booking_view($pdo, $b);
+
+            if ($action === 'cancel_booking') {
+                if (!$view['can_cancel']) {
+                    echo json_encode(['success' => false, 'message' => 'This booking can no longer be cancelled online. Please contact reception.', 'booking' => $view]);
+                    exit;
+                }
+                $reason = mb_substr(trim(strip_tags($data['reason'] ?? '')), 0, 255) ?: 'No reason given';
+                $up = $pdo->prepare("UPDATE bookings SET status = 'Cancelled', cancel_reason = ?, cancelled_at = NOW() WHERE id = ? AND status = 'Pending'");
+                $up->execute([$reason, $b['id']]);
+                if ($up->rowCount() !== 1) {
+                    echo json_encode(['success' => false, 'message' => 'This booking changed in the meantime. Please refresh and try again.']);
+                    exit;
+                }
+                log_action($pdo, null, 'guest_cancel', 'Bookings', "Guest cancelled #{$view['ref']} online: $reason", (int)$b['id']);
+                $b['status'] = 'Cancelled';
+                $b['cancel_reason'] = $reason;
+                $view = guest_booking_view($pdo, $b);
+                echo json_encode(['success' => true, 'message' => 'Your booking has been cancelled.', 'booking' => $view]);
+                exit;
+            }
+
+            echo json_encode(['success' => true, 'booking' => $view]);
         }
 
         // ── Newsletter ────────────────────────────────────────────────────────

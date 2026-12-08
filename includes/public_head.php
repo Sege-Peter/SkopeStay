@@ -8,7 +8,7 @@
     <!-- Premium Google Fonts: Playfair Display, Montserrat, Poppins, Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Kaushan+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Material Icons & Symbols -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -52,7 +52,8 @@
                         'surface-dark': 'rgba(<?= implode(', ', hex_rgb_array($pub_primary)) ?>, 0.88)'
                     },
                     fontFamily: {
-                        display: ['Playfair Display', 'serif'],
+                        display: ['Plus Jakarta Sans', 'Poppins', 'sans-serif'],
+                        script: ['Kaushan Script', 'cursive'],
                         garamond: ['Cormorant Garamond', 'serif'],
                         poppins: ['Poppins', 'sans-serif'],
                         inter: ['Inter', 'sans-serif'],
@@ -118,10 +119,30 @@
             body { padding-bottom: 0; }
         }
 
-        h1, h2, h3, .font-luxury { 
-            font-family: 'Playfair Display', serif; 
-            letter-spacing: -0.01em;
+        h1, h2, h3, .font-luxury {
+            font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.02em;
         }
+        .font-script { font-family: 'Kaushan Script', cursive; letter-spacing: 0; }
+
+        /* Hero + quick search (travel-style layout) */
+        .hero-v2-shade { background: linear-gradient(90deg, rgba(var(--theme-primary-rgb), .92) 0%, rgba(var(--theme-primary-rgb), .62) 45%, rgba(var(--theme-primary-rgb), .12) 100%), linear-gradient(0deg, rgba(var(--theme-primary-rgb), .55) 0%, transparent 40%); }
+        @media (max-width: 1023px) { .hero-v2-shade { background: linear-gradient(0deg, rgba(var(--theme-primary-rgb), .9) 0%, rgba(var(--theme-primary-rgb), .6) 60%, rgba(var(--theme-primary-rgb), .45) 100%); } }
+        .hero-v2-title { font-weight: 800; letter-spacing: -0.03em; text-shadow: 0 4px 30px rgba(0,0,0,.25); }
+        .hero-v2-script { font-size: 1.08em; letter-spacing: 0; display: inline-block; transform: rotate(-3deg); }
+        .hero-v2-cta { background: var(--theme-secondary); color: var(--theme-on-secondary, #111); box-shadow: 0 14px 30px -12px rgba(var(--theme-secondary-rgb), .8); transition: transform .2s, box-shadow .2s; }
+        .hero-v2-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -12px rgba(var(--theme-secondary-rgb), .9); }
+        .quick-tab { color: var(--theme-primary); }
+        .quick-tab:hover { background: rgba(var(--theme-primary-rgb), .05); }
+        .quick-tab[aria-selected="true"] { background: var(--theme-primary); color: #fff; box-shadow: 0 8px 18px -10px rgba(var(--theme-primary-rgb), .8); }
+        .quick-field { display: block; border: 1px solid #e5e9f0; border-radius: 16px; padding: 10px 14px; cursor: pointer; transition: border-color .15s; min-width: 0; }
+        .quick-field:hover, .quick-field:focus-within { border-color: var(--theme-primary); }
+        .quick-field small { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 2px; }
+        .quick-field input, .quick-field select { width: 100%; min-width: 0; border: 0; padding: 0; background: transparent; font-weight: 600; font-size: 14px; color: var(--theme-primary); outline: none; box-shadow: none; appearance: none; -webkit-appearance: none; cursor: pointer; }
+        .quick-field input::-webkit-calendar-picker-indicator { opacity: 0; position: absolute; inset: 0; width: auto; height: auto; cursor: pointer; }
+        .quick-field > span { position: relative; }
+        .quick-field .material-symbols-outlined { font-size: 19px; color: #94a3b8; pointer-events: none; }
         .font-brand { font-family: 'Montserrat', sans-serif; }
         .font-ui { font-family: 'Poppins', sans-serif; }
 

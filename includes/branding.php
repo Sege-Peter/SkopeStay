@@ -20,7 +20,7 @@ const BRAND_DEFAULTS = [
     'secondary_color'  => '#D4AF37',
     'accent_color'     => '#10B981',
     'sidebar_color'    => '',
-    'font_heading'     => 'Playfair Display',
+    'font_heading'     => 'Plus Jakarta Sans',
     'font_body'        => 'Inter',
 ];
 

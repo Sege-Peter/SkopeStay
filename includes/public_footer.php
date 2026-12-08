@@ -67,6 +67,7 @@
                     <h4 class="font-brand font-bold text-xs uppercase tracking-[0.2em] text-gold mb-5">The Resort</h4>
                     <ul class="space-y-3 text-gray-400 text-sm font-ui">
                         <li><a href="about" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> About <?= e(brand_short_name()) ?></a></li>
+                        <li><a href="my-booking" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> My booking</a></li>
                         <li><a href="careers" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Career Opportunities</a></li>
                         <li><a href="privacy" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Privacy Policy</a></li>
                         <li><a href="terms" class="hover:text-gold transition-colors flex items-center gap-1.5"><span class="material-symbols-outlined text-xs text-gray-500">chevron_right</span> Terms & Conditions</a></li>

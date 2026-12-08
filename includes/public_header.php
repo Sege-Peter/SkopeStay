@@ -97,6 +97,7 @@
                     <a href="./#pool" class="hover:text-gold transition-colors py-2">Pool & Spa</a>
                     <a href="./#restaurant" class="hover:text-gold transition-colors py-2">Fine Dining</a>
                     <a href="about" class="hover:text-gold transition-colors py-2">About</a>
+                    <a href="my-booking" class="hover:text-gold transition-colors py-2">My booking</a>
                 </nav>
 
                 <!-- Desktop Actions -->
@@ -165,6 +166,10 @@
                 <a href="about" onclick="toggleMobileMenu()" class="flex items-center gap-3.5 p-3 rounded-xl hover:bg-navy/5 hover:text-gold transition-colors font-medium">
                     <span class="material-symbols-outlined text-xl text-gold">info</span>
                     <span>About Resort</span>
+                </a>
+                <a href="my-booking" onclick="toggleMobileMenu()" class="flex items-center gap-3.5 p-3 rounded-xl hover:bg-navy/5 hover:text-gold transition-colors font-medium">
+                    <span class="material-symbols-outlined text-xl text-gold">confirmation_number</span>
+                    <span>My booking</span>
                 </a>
                 <a href="careers" onclick="toggleMobileMenu()" class="flex items-center gap-3.5 p-3 rounded-xl hover:bg-navy/5 hover:text-gold transition-colors font-medium">
                     <span class="material-symbols-outlined text-xl text-gold">work</span>

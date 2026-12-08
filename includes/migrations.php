@@ -4,7 +4,7 @@
  * Each step runs once; progress is stored in system_settings.schema_version.
  */
 
-const SKOPESTAY_SCHEMA_VERSION = 5;
+const SKOPESTAY_SCHEMA_VERSION = 6;
 
 function run_migrations($pdo) {
     try {
@@ -83,6 +83,22 @@ function run_migrations($pdo) {
         $seed = $pdo->prepare("INSERT IGNORE INTO system_settings (setting_key, setting_value, setting_group, description) VALUES (?, ?, ?, ?)");
         $seed->execute(['show_demo_login', '1', 'security', 'Show the demo credentials autofill on the sign-in page']);
         $seed->execute(['login_background', '', 'branding', 'Custom background image for the sign-in page']);
+    }
+
+    if ($current < 6) {
+        // Guest self-service: party size, online cancellation and lookup throttling
+        if (!$column_exists('bookings', 'guests'))        $pdo->exec("ALTER TABLE bookings ADD guests INT NULL");
+        if (!$column_exists('bookings', 'cancel_reason')) $pdo->exec("ALTER TABLE bookings ADD cancel_reason VARCHAR(255) NULL");
+        if (!$column_exists('bookings', 'cancelled_at'))  $pdo->exec("ALTER TABLE bookings ADD cancelled_at DATETIME NULL");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS public_rate_limits (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            bucket VARCHAR(40) NOT NULL,
+            ip VARCHAR(45) NOT NULL,
+            created_at DATETIME NOT NULL,
+            KEY bucket_ip (bucket, ip, created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        $seed = $pdo->prepare("INSERT IGNORE INTO system_settings (setting_key, setting_value, setting_group, description) VALUES (?, ?, ?, ?)");
+        $seed->execute(['guest_cancel_hours', '24', 'operations', 'Guests can cancel a pending booking online up to this many hours before arrival (0 = never)']);
     }
 
     $pdo->prepare("INSERT INTO system_settings (setting_key, setting_value, setting_group, description)

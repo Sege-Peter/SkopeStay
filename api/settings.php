@@ -30,7 +30,7 @@ const SETTING_RULES = [
     'maintenance_estimated_end' => ['text', 120], 'maintenance_bypass_key' => ['slug'],
     // Operations
     'checkin_time' => ['time'], 'checkout_time' => ['time'], 'enable_online_booking' => ['bool'], 'enable_restaurant_pos' => ['bool'],
-    'enable_pool_passes' => ['bool'], 'enable_hall_booking' => ['bool'],
+    'enable_pool_passes' => ['bool'], 'enable_hall_booking' => ['bool'], 'guest_cancel_hours' => ['int', 0, 720],
     // Notifications
     'notify_new_booking' => ['bool'], 'notify_maintenance' => ['bool'], 'notify_low_stock' => ['bool'], 'notify_email_recipient' => ['email'],
     // Social & website content
@@ -44,6 +44,7 @@ const SETTING_RULES = [
 ];
 
 const THEME_PRESETS = [
+    'royal_amber'       => ['#0B3D91', '#FDB813', '#10B981'],
     'navy_gold'         => ['#0B132B', '#D4AF37', '#10B981'],
     'emerald_gold'      => ['#064E3B', '#D4AF37', '#059669'],
     'burgundy_bronze'   => ['#4A0E17', '#D97706', '#B45309'],

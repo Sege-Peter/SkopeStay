@@ -72,6 +72,7 @@ $seo = [
     ],
 ];
 include 'includes/public_head.php'; ?>
+    <link rel="stylesheet" href="<?= asset_url('assets/css/booking.css') ?>?v=1">
 </head>
 <body class="text-navy relative flex flex-col min-h-screen">
 <?php include 'includes/public_header.php'; ?>
@@ -79,136 +80,90 @@ include 'includes/public_head.php'; ?>
     <!-- =========================================================================
          1. CINEMATIC HERO SECTION
          ========================================================================= -->
-    <section class="relative min-h-[92vh] lg:min-h-screen w-full overflow-hidden flex items-center justify-center bg-navy pt-24 pb-20 lg:pt-32 lg:pb-24">
-        <!-- Parallax Background Layer -->
+    <section class="hero-v2 relative min-h-[88vh] lg:min-h-[92vh] w-full overflow-hidden flex items-center bg-navy pt-28 pb-40 lg:pt-32 lg:pb-48">
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop" 
-                 class="w-full h-full object-cover animate-slow-zoom opacity-70" 
-                 alt="<?= e(brand('hotel_name')) ?> Exterior">
-            <!-- Multi-Stage Vignette Gradients for Perfect Text Legibility -->
-            <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-navy/40"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(11,19,43,0.7)_100%)]"></div>
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop"
+                 class="w-full h-full object-cover animate-slow-zoom" alt="<?= e(brand('hotel_name')) ?> exterior">
+            <div class="absolute inset-0 hero-v2-shade"></div>
         </div>
 
-        <!-- Hero Content Block -->
-        <div class="relative z-10 text-center px-4 sm:px-6 max-w-5xl mx-auto my-auto" data-aos="fade-up" data-aos-duration="1200">
-            <!-- 5-Star Status Pill -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-gold text-xs sm:text-sm font-brand font-bold uppercase tracking-[0.25em] mb-6 shadow-lg">
-                <span class="material-symbols-outlined text-[16px] text-gold">hotel_class</span>
-                <span>5-Star Luxury Resort & Suites</span>
-            </div>
-
-            <!-- Grand Headline -->
-            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.08] mb-6 drop-shadow-2xl">
-                Where Timeless Elegance<br>
-                <span class="gold-gradient-text italic font-normal">Meets Smart Comfort.</span>
-            </h1>
-
-            <!-- Subtitle -->
-            <p class="font-inter text-gray-200 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light">
-                Discover bespoke sanctuary suites, Michelin-inspired dining, and panoramic skyline infinity leisure—elevated with instant, effortless reservations.
-            </p>
-            
-            <!-- Hero CTAs -->
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-md mx-auto sm:max-w-none">
-                <button onclick="openBookingWizard('Room')" 
-                        class="w-full sm:w-auto gold-gradient-bg text-navy px-8 py-4 rounded-xl font-ui font-bold text-base hover:scale-105 active:scale-95 transition-all duration-300 shadow-gold-glow flex items-center justify-center gap-2 group">
-                    <span class="material-symbols-outlined text-xl group-hover:rotate-12 transition-transform">calendar_month</span>
-                    <span>Reserve Your Stay</span>
-                </button>
-                <a href="#rooms" 
-                   class="w-full sm:w-auto glass-dark-luxury text-white hover:text-gold px-8 py-4 rounded-xl font-ui font-semibold text-base hover:bg-white/15 transition-all duration-300 flex items-center justify-center gap-2">
-                    <span>Explore Suites</span>
-                    <span class="material-symbols-outlined text-lg">arrow_downward</span>
-                </a>
-            </div>
-
-            <!-- Trust Micro-Badges -->
-            <div class="mt-12 flex flex-wrap justify-center items-center gap-6 sm:gap-10 text-gray-300 text-xs sm:text-sm font-ui opacity-90">
-                <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-gold text-lg">verified_user</span>
-                    <span>Best Direct Rate</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-gold text-lg">lock_clock</span>
-                    <span>Instant Confirmation</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-gold text-lg">room_service</span>
-                    <span>24/7 Concierge Service</span>
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 text-center lg:text-left" data-aos="fade-up" data-aos-duration="1000">
+            <div class="max-w-3xl mx-auto lg:mx-0">
+                <p class="font-script text-gold text-2xl sm:text-3xl mb-3 flex items-center gap-3 justify-center lg:justify-start">
+                    Time to unwind <span class="material-symbols-outlined text-white/80 text-3xl -rotate-12">flight</span>
+                </p>
+                <h1 class="hero-v2-title text-white text-4xl sm:text-6xl xl:text-7xl leading-[1.05] mb-6">
+                    Where Timeless Elegance<br>
+                    Meets <span class="font-script text-gold font-normal hero-v2-script">Smart Comfort</span>
+                </h1>
+                <p class="text-white/85 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">
+                    Bespoke suites, signature dining, events and poolside leisure at <?= e(brand('hotel_name')) ?>, with instant online booking.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start items-center">
+                    <button onclick="openBookingWizard('Room')" class="hero-v2-cta w-full sm:w-auto px-7 py-4 rounded-xl font-ui font-bold text-base flex items-center justify-center gap-2.5">
+                        <span>Reserve your stay</span>
+                        <span class="material-symbols-outlined text-xl">calendar_month</span>
+                    </button>
+                    <a href="#rooms" class="group flex items-center gap-3 text-white font-ui font-semibold text-sm text-left">
+                        <span class="w-12 h-12 rounded-full border-2 border-white/80 flex items-center justify-center group-hover:bg-white group-hover:text-navy transition-colors">
+                            <span class="material-symbols-outlined">arrow_downward</span>
+                        </span>
+                        <span>Explore suites<small class="block font-normal text-white/70"><?= (int)$available_rooms ?> available today</small></span>
+                    </a>
                 </div>
             </div>
         </div>
 
-        <!-- Floating Live Status Widget (Desktop only) -->
-        <div class="absolute bottom-10 right-8 lg:right-16 glass-dark-luxury p-3.5 px-5 rounded-2xl hidden lg:flex items-center gap-3.5 animate-float shadow-2xl border border-white/15" data-aos="fade-left" data-aos-delay="400">
-            <div class="relative flex h-3.5 w-3.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500"></span>
-            </div>
-            <div class="text-left">
-                <span class="block text-[10px] text-gray-400 font-brand tracking-widest uppercase">Live Property Status</span>
-                <span class="block text-white font-ui font-bold text-xs"><?= $available_rooms ?> Luxury Suites Available Today</span>
-            </div>
-        </div>
     </section>
 
     <!-- =========================================================================
-         2. MULTI-SERVICE QUICK RESERVATION BAR (RESPONSIVE)
+         2. QUICK SEARCH CARD
          ========================================================================= -->
-    <div class="relative z-30 max-w-6xl mx-auto -mt-10 sm:-mt-14 px-4 sm:px-6 w-full" data-aos="fade-up" data-aos-delay="150">
-        <div class="glass-dark-luxury rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/20 text-white">
-            <form onsubmit="event.preventDefault(); triggerQuickSearch();" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-center">
-                <!-- Check In Date -->
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 hover:border-gold/50 transition-colors">
-                    <label class="text-[10px] text-gold font-brand uppercase tracking-wider block mb-1 flex items-center gap-1 font-bold">
-                        <span class="material-symbols-outlined text-xs">calendar_today</span> Check-In
-                    </label>
-                    <input type="date" id="quick-check-in" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" class="w-full bg-transparent text-white font-ui font-semibold text-sm border-none p-0 focus:ring-0 cursor-pointer">
-                </div>
-
-                <!-- Check Out Date -->
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 hover:border-gold/50 transition-colors">
-                    <label class="text-[10px] text-gold font-brand uppercase tracking-wider block mb-1 flex items-center gap-1 font-bold">
-                        <span class="material-symbols-outlined text-xs">event</span> Check-Out
-                    </label>
-                    <input type="date" id="quick-check-out" value="<?= date('Y-m-d', strtotime('+1 day')) ?>" min="<?= date('Y-m-d', strtotime('+1 day')) ?>" class="w-full bg-transparent text-white font-ui font-semibold text-sm border-none p-0 focus:ring-0 cursor-pointer">
-                </div>
-
-                <!-- Guests -->
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 hover:border-gold/50 transition-colors">
-                    <label class="text-[10px] text-gold font-brand uppercase tracking-wider block mb-1 flex items-center gap-1 font-bold">
-                        <span class="material-symbols-outlined text-xs">group</span> Guests
-                    </label>
-                    <select id="quick-guests" class="w-full bg-transparent text-white font-ui font-semibold text-sm border-none p-0 focus:ring-0 cursor-pointer appearance-none">
-                        <option value="1" class="text-navy">1 Adult Guest</option>
-                        <option value="2" selected class="text-navy">2 Adult Guests</option>
-                        <option value="3" class="text-navy">3 Guests</option>
-                        <option value="4" class="text-navy">Family (4+ Guests)</option>
-                    </select>
-                </div>
-
-                <!-- Facility Service -->
-                <div class="bg-white/5 border border-white/10 rounded-2xl p-3 hover:border-gold/50 transition-colors">
-                    <label class="text-[10px] text-gold font-brand uppercase tracking-wider block mb-1 flex items-center gap-1 font-bold">
-                        <span class="material-symbols-outlined text-xs">apartment</span> Experience
-                    </label>
-                    <select id="quick-service" class="w-full bg-transparent text-white font-ui font-semibold text-sm border-none p-0 focus:ring-0 cursor-pointer appearance-none">
-                        <option value="Room" selected class="text-navy">Suites & Rooms</option>
-                        <option value="Hall" class="text-navy">Banquet & Event Halls</option>
-                        <option value="Restaurant" class="text-navy">Restaurant Table</option>
-                        <option value="Pool" class="text-navy">Infinity Pool Pass</option>
-                    </select>
-                </div>
-
-                <!-- Search CTA Button -->
-                <div class="sm:col-span-2 lg:col-span-1">
-                    <button type="submit" class="w-full gold-gradient-bg text-navy font-ui font-bold h-[54px] rounded-2xl shadow-gold-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2">
-                        <span class="material-symbols-outlined font-bold">search</span>
-                        <span>Check Rates</span>
-                    </button>
-                </div>
+    <div class="relative z-30 max-w-6xl mx-auto -mt-28 sm:-mt-32 px-4 sm:px-6 w-full" data-aos="fade-up" data-aos-delay="100">
+        <div class="bg-white rounded-3xl shadow-2xl p-4 sm:p-6 font-ui text-navy">
+            <div class="flex gap-1 sm:gap-2 overflow-x-auto pb-4 -mx-1 px-1" role="tablist" aria-label="What to book">
+                <?php foreach ([['Room', 'king_bed', 'Rooms'], ['Hall', 'event_seat', 'Venues'], ['Restaurant', 'restaurant', 'Dining'], ['Pool', 'pool', 'Pool pass']] as $i => [$val, $ic, $lbl]): ?>
+                <button type="button" role="tab" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>" data-quick-service="<?= $val ?>" class="quick-tab shrink-0 flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+                    <span class="material-symbols-outlined text-[20px]"><?= $ic ?></span><?= $lbl ?>
+                </button>
+                <?php endforeach; ?>
+            </div>
+            <form onsubmit="event.preventDefault(); triggerQuickSearch();" class="grid grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] gap-3 items-stretch">
+                <input type="hidden" id="quick-service" value="Room">
+                <label class="quick-field">
+                    <small>Check-in</small>
+                    <span class="flex items-center justify-between gap-2"><input type="date" id="quick-check-in" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>"><span class="material-symbols-outlined">calendar_today</span></span>
+                </label>
+                <label class="quick-field">
+                    <small>Check-out</small>
+                    <span class="flex items-center justify-between gap-2"><input type="date" id="quick-check-out" value="<?= date('Y-m-d', strtotime('+1 day')) ?>" min="<?= date('Y-m-d', strtotime('+1 day')) ?>"><span class="material-symbols-outlined">event</span></span>
+                </label>
+                <label class="quick-field col-span-2 lg:col-span-1">
+                    <small>Guests</small>
+                    <span class="flex items-center justify-between gap-2">
+                        <select id="quick-guests">
+                            <option value="1">1 guest</option>
+                            <option value="2" selected>2 guests</option>
+                            <option value="3">3 guests</option>
+                            <option value="4">4 guests</option>
+                            <option value="6">5 or more</option>
+                        </select>
+                        <span class="material-symbols-outlined">person</span>
+                    </span>
+                </label>
+                <button type="submit" class="col-span-2 lg:col-span-1 bg-navy text-white font-bold rounded-2xl px-7 py-4 flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                    Search now <span class="material-symbols-outlined">search</span>
+                </button>
             </form>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mt-8 px-1 font-ui">
+            <?php foreach ([['verified_user', 'Best direct rate', 'Book here for our lowest price'], ['support_agent', '24/7 front desk', 'We are here whenever you need us'], ['hotel', 'Handpicked rooms', 'Clean, comfortable and ready'], ['lock', 'Secure booking', 'Nothing to pay until you arrive']] as [$ic, $t, $d]): ?>
+            <div class="flex items-start gap-3">
+                <span class="w-12 h-12 shrink-0 rounded-full border border-gray-200 bg-white flex items-center justify-center text-navy"><span class="material-symbols-outlined"><?= $ic ?></span></span>
+                <span><b class="block text-sm text-navy"><?= $t ?></b><span class="text-xs text-gray-500 leading-snug"><?= $d ?></span></span>
+            </div>
+            <?php endforeach; ?>
         </div>
     </div>
 
@@ -371,7 +326,7 @@ include 'includes/public_head.php'; ?>
                                     <span class="text-[11px] text-gray-400">/ night</span>
                                 </div>
                             </div>
-                            <button onclick="openBookingWizard('Room')" 
+                            <button onclick="openBookingWizard('Room', this.dataset.roomType)" data-room-type="<?= e($roomType) ?>"
                                     class="px-5 py-2.5 rounded-xl bg-navy text-white hover:bg-gold hover:text-navy transition-all duration-300 font-ui font-semibold text-xs shadow-md flex items-center gap-1.5 group-hover:scale-105">
                                 <span>Reserve</span>
                                 <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -913,150 +868,131 @@ include 'includes/public_head.php'; ?>
     </section>
 
     <!-- =========================================================================
-         11. MULTI-STEP RESERVATION WIZARD MODAL (FULL RESPONSIVE)
+         11. BOOKING SHEET (assets/js/booking-wizard.js, styles in assets/css/booking.css)
          ========================================================================= -->
-    <div id="booking-modal" class="fixed inset-0 z-[200] hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-        <!-- Backdrop Blur -->
-        <div onclick="closeBookingWizard()" class="fixed inset-0 bg-navy/85 backdrop-blur-md transition-opacity"></div>
-        
-        <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] z-10 animate-fade-in border border-white/20">
-            <!-- Modal Header -->
-            <div class="bg-navy text-white p-5 sm:p-6 flex justify-between items-center shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-gold/20 text-gold flex items-center justify-center">
-                        <span class="material-symbols-outlined text-xl">calendar_month</span>
-                    </div>
-                    <div>
-                        <h3 class="font-display font-bold text-lg sm:text-xl text-white">Smart Reservation System</h3>
-                        <p class="text-gray-400 text-xs font-brand" id="wizard-subtitle">Step 1: Select Experience</p>
-                    </div>
+    <?php
+    $svc_on = [
+        'Room' => get_setting($pdo, 'enable_online_booking', '1') === '1',
+        'Hall' => get_setting($pdo, 'enable_hall_booking', '1') === '1',
+        'Restaurant' => get_setting($pdo, 'enable_restaurant_pos', '1') === '1',
+        'Pool' => get_setting($pdo, 'enable_pool_passes', '1') === '1',
+    ];
+    $svc_first = array_search(true, $svc_on, true) ?: 'Room';
+    $svc_tiles = [
+        'Room' => ['king_bed', 'Rooms & suites', 'Overnight stays'],
+        'Hall' => ['event_seat', 'Events & venues', 'Meetings, weddings, parties'],
+        'Restaurant' => ['restaurant', 'Dining table', 'Reserve a table'],
+        'Pool' => ['pool', 'Pool day pass', 'Swim and lounge'],
+    ];
+    ?>
+    <div id="booking-modal" class="bk-sheet-wrap" hidden>
+        <div class="bk-backdrop" data-wiz-close></div>
+        <div class="bk-sheet" role="dialog" aria-modal="true" aria-labelledby="wizard-title">
+            <div class="bk-handle" aria-hidden="true"></div>
+            <div class="bk-head">
+                <button type="button" id="wiz-btn-back" class="bk-icon-btn" aria-label="Back" hidden><span class="material-symbols-outlined">arrow_back</span></button>
+                <div>
+                    <h3 id="wizard-title" tabindex="-1">Book your stay</h3>
+                    <p id="wizard-subtitle">What would you like to book?</p>
                 </div>
-                <button onclick="closeBookingWizard()" class="w-8 h-8 rounded-full bg-white/10 text-gray-300 hover:text-white hover:bg-white/20 flex items-center justify-center transition-colors">
-                    <span class="material-symbols-outlined text-xl">close</span>
-                </button>
+                <button type="button" class="bk-icon-btn" data-wiz-close aria-label="Close"><span class="material-symbols-outlined">close</span></button>
             </div>
+            <div class="bk-steps" id="wizard-steps" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
 
-            <!-- Animated Gold Progress Bar -->
-            <div class="w-full bg-gray-100 h-1 shrink-0">
-                <div id="wizard-progress" class="bg-gold h-1 w-1/4 transition-all duration-400"></div>
-            </div>
+            <div class="bk-body" id="wiz-body">
+                <p id="wiz-flash" class="bk-error" role="alert" hidden></p>
 
-            <!-- Modal Scrollable Body -->
-            <div class="p-6 sm:p-8 overflow-y-auto flex-1 font-ui">
-                <!-- STEP 1: Select Service -->
-                <div id="step-1" class="wizard-step space-y-3">
-                    <label class="flex items-center gap-4 p-4 border-2 border-gray-100 rounded-2xl cursor-pointer hover:border-gold transition-colors group">
-                        <input type="radio" name="service" value="Room" class="w-5 h-5 text-gold focus:ring-gold" checked>
-                        <div class="w-12 h-12 bg-navy/5 group-hover:bg-gold/15 text-navy group-hover:text-gold-dark rounded-xl flex items-center justify-center transition-colors">
-                            <span class="material-symbols-outlined text-2xl">king_bed</span>
-                        </div>
-                        <div class="flex-1">
-                            <span class="font-bold text-base sm:text-lg block text-navy">Suites & Guest Rooms</span>
-                            <span class="text-xs text-gray-500">Overnight stays, executive suites, and penthouses</span>
-                        </div>
-                    </label>
-
-                    <label class="flex items-center gap-4 p-4 border-2 border-gray-100 rounded-2xl cursor-pointer hover:border-gold transition-colors group">
-                        <input type="radio" name="service" value="Hall" class="w-5 h-5 text-gold focus:ring-gold">
-                        <div class="w-12 h-12 bg-navy/5 group-hover:bg-gold/15 text-navy group-hover:text-gold-dark rounded-xl flex items-center justify-center transition-colors">
-                            <span class="material-symbols-outlined text-2xl">event_seat</span>
-                        </div>
-                        <div class="flex-1">
-                            <span class="font-bold text-base sm:text-lg block text-navy">Banquets & Event Venues</span>
-                            <span class="text-xs text-gray-500">Grand ballroom, executive boardrooms, garden grounds</span>
-                        </div>
-                    </label>
-
-                    <label class="flex items-center gap-4 p-4 border-2 border-gray-100 rounded-2xl cursor-pointer hover:border-gold transition-colors group">
-                        <input type="radio" name="service" value="Restaurant" class="w-5 h-5 text-gold focus:ring-gold">
-                        <div class="w-12 h-12 bg-navy/5 group-hover:bg-gold/15 text-navy group-hover:text-gold-dark rounded-xl flex items-center justify-center transition-colors">
-                            <span class="material-symbols-outlined text-2xl">restaurant</span>
-                        </div>
-                        <div class="flex-1">
-                            <span class="font-bold text-base sm:text-lg block text-navy">Dining Table Reservation</span>
-                            <span class="text-xs text-gray-500">Fine dining, chef tasting, terrace seating</span>
-                        </div>
-                    </label>
-
-                    <label class="flex items-center gap-4 p-4 border-2 border-gray-100 rounded-2xl cursor-pointer hover:border-gold transition-colors group">
-                        <input type="radio" name="service" value="Pool" class="w-5 h-5 text-gold focus:ring-gold">
-                        <div class="w-12 h-12 bg-navy/5 group-hover:bg-gold/15 text-navy group-hover:text-gold-dark rounded-xl flex items-center justify-center transition-colors">
-                            <span class="material-symbols-outlined text-2xl">water</span>
-                        </div>
-                        <div class="flex-1">
-                            <span class="font-bold text-base sm:text-lg block text-navy">Infinity Pool Day Pass</span>
-                            <span class="text-xs text-gray-500">Temperature-controlled swimming with lounge service</span>
-                        </div>
-                    </label>
+                <!-- 1. Experience -->
+                <div id="step-1" class="wizard-step">
+                    <div class="bk-tiles" role="radiogroup" aria-label="What would you like to book?">
+                        <?php foreach ($svc_tiles as $key => [$ic, $title, $sub]): ?>
+                        <label class="bk-tile">
+                            <input type="radio" name="service" value="<?= $key ?>" <?= $key === $svc_first ? 'checked' : '' ?> <?= $svc_on[$key] ? '' : 'disabled' ?>>
+                            <span class="bk-tile-in">
+                                <span class="ic"><span class="material-symbols-outlined"><?= $ic ?></span></span>
+                                <b><?= $title ?></b>
+                                <small><?= $svc_on[$key] ? $sub : 'Not available online' ?></small>
+                            </span>
+                            <span class="material-symbols-outlined bk-tile-tick">check</span>
+                        </label>
+                        <?php endforeach; ?>
+                    </div>
+                    <a href="my-booking" class="flex items-center justify-between mt-4 px-4 py-3 rounded-2xl border border-gray-100 hover:border-navy/30 transition-colors text-sm">
+                        <span class="flex items-center gap-3"><span class="material-symbols-outlined text-gold">confirmation_number</span><span><b class="block text-navy">Already booked?</b><span class="text-xs text-gray-400">View or cancel your booking</span></span></span>
+                        <span class="material-symbols-outlined text-gray-400">chevron_right</span>
+                    </a>
                 </div>
 
-                <!-- STEP 2: Dates & Occupancy -->
-                <div id="step-2" class="wizard-step hidden space-y-5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-brand font-bold uppercase tracking-wider text-navy mb-1.5">Check-In / Event Date *</label>
-                            <input id="wiz-check-in" type="date" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" class="w-full border-2 border-gray-100 rounded-xl p-3 text-sm focus:border-gold focus:ring-0">
+                <!-- 2. Dates & guests -->
+                <div id="step-2" class="wizard-step" hidden>
+                    <input type="hidden" id="wiz-check-in" value="<?= date('Y-m-d') ?>">
+                    <input type="hidden" id="wiz-check-out" value="<?= date('Y-m-d', strtotime('+1 day')) ?>">
+                    <input type="hidden" id="wiz-guests" value="2">
+                    <div class="bk-cal">
+                        <div class="bk-cal-head">
+                            <button type="button" id="wiz-cal-prev" class="bk-icon-btn" aria-label="Previous month"><span class="material-symbols-outlined">chevron_left</span></button>
+                            <b id="wiz-cal-month" aria-live="polite"></b>
+                            <button type="button" id="wiz-cal-next" class="bk-icon-btn" aria-label="Next month"><span class="material-symbols-outlined">chevron_right</span></button>
                         </div>
-                        <div>
-                            <label class="block text-xs font-brand font-bold uppercase tracking-wider text-navy mb-1.5">Check-Out Date</label>
-                            <input id="wiz-check-out" type="date" value="<?= date('Y-m-d', strtotime('+1 day')) ?>" min="<?= date('Y-m-d', strtotime('+1 day')) ?>" class="w-full border-2 border-gray-100 rounded-xl p-3 text-sm focus:border-gold focus:ring-0">
-                        </div>
+                        <div class="bk-cal-grid" id="wiz-cal-grid"></div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-brand font-bold uppercase tracking-wider text-navy mb-1.5">Number of Guests</label>
-                        <input id="wiz-guests" type="number" min="1" max="100" value="2" class="w-full border-2 border-gray-100 rounded-xl p-3 text-sm focus:border-gold focus:ring-0">
-                        <span class="text-[11px] text-gray-400 mt-1 block">Rates and capacity adjust automatically based on total party size.</span>
+                    <div class="bk-dates" id="wiz-dates">
+                        <button type="button" class="bk-date-box" id="wiz-in-box"><small id="wiz-in-label">Check-in</small><b id="wiz-in-val"></b></button>
+                        <button type="button" class="bk-date-box" id="wiz-out-box"><small id="wiz-out-label">Check-out</small><b id="wiz-out-val"></b></button>
+                    </div>
+                    <div class="bk-stepper-row">
+                        <div><b>Guests</b><span class="bk-muted" id="wiz-guest-hint">Adults and children</span></div>
+                        <div class="bk-stepper">
+                            <button type="button" class="bk-round" id="wiz-guest-minus" aria-label="Fewer guests"><span class="material-symbols-outlined">remove</span></button>
+                            <output id="wiz-guest-out" aria-live="polite">2</output>
+                            <button type="button" class="bk-round" id="wiz-guest-plus" aria-label="More guests"><span class="material-symbols-outlined">add</span></button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- STEP 3: Available Options Display -->
-                <div id="step-3" class="wizard-step hidden flex flex-col py-2">
-                    <div id="step3-loading" class="flex flex-col items-center justify-center py-12">
-                        <div class="w-12 h-12 border-4 border-gold border-t-transparent rounded-full animate-spin mb-4"></div>
-                        <h4 class="font-display font-bold text-lg text-navy">Checking Property Availability...</h4>
-                        <p class="text-xs text-gray-400 mt-1">Connecting to live reservation engine</p>
-                    </div>
-                    <div id="step3-options" class="w-full hidden space-y-3">
-                        <!-- Populated by JavaScript -->
-                    </div>
+                <!-- 3. Options -->
+                <div id="step-3" class="wizard-step" hidden>
+                    <div id="step3-options" class="bk-options" role="radiogroup" aria-label="Available options" aria-live="polite"></div>
                 </div>
 
-                <!-- STEP 4: Guest Contact Information -->
-                <div id="step-4" class="wizard-step hidden space-y-4">
-                    <div class="bg-emerald-50 text-emerald-800 p-4 rounded-xl border border-emerald-200 text-xs sm:text-sm flex items-center gap-3">
-                        <span class="material-symbols-outlined text-emerald-600">verified</span>
-                        <span>Suite/Service confirmed! Please finalize your guest credentials.</span>
+                <!-- 4. Guest details -->
+                <div id="step-4" class="wizard-step" hidden>
+                    <p id="wiz-detail-error" class="bk-error" role="alert" hidden></p>
+                    <div class="bk-row2">
+                        <div><label class="bk-label" for="wiz-first-name">First name</label>
+                            <div class="bk-field"><span class="material-symbols-outlined">person</span><input id="wiz-first-name" class="bk-input" type="text" autocomplete="given-name" maxlength="50" placeholder="Jane"></div></div>
+                        <div><label class="bk-label" for="wiz-last-name">Last name</label>
+                            <div class="bk-field"><input id="wiz-last-name" class="bk-input no-ic" type="text" autocomplete="family-name" maxlength="50" placeholder="Achieng"></div></div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-brand font-bold uppercase tracking-wider text-navy mb-1">First Name *</label>
-                            <input id="wiz-first-name" type="text" placeholder="e.g. Jane" class="w-full border-2 border-gray-100 rounded-xl p-3 text-sm focus:border-gold focus:ring-0">
+                    <label class="bk-label" for="wiz-email">Email address</label>
+                    <div class="bk-field"><span class="material-symbols-outlined">mail</span><input id="wiz-email" class="bk-input" type="email" autocomplete="email" maxlength="100" placeholder="jane@example.com"></div>
+                    <label class="bk-label" for="wiz-phone">Phone or WhatsApp</label>
+                    <div class="bk-field"><span class="material-symbols-outlined">call</span><input id="wiz-phone" class="bk-input" type="tel" autocomplete="tel" maxlength="20" placeholder="0712 345 678"></div>
+                    <p class="bk-muted">We use these details only to confirm your booking. You'll need the email to view or cancel it later.</p>
+                </div>
+
+                <!-- 5. Review -->
+                <div id="step-5" class="wizard-step" hidden><div id="wiz-review"></div></div>
+
+                <!-- 6. Success + ticket -->
+                <div id="step-6" class="wizard-step" hidden>
+                    <div class="bk-success">
+                        <div class="bk-success-ic"><span class="material-symbols-outlined">check</span></div>
+                        <h4>Thank you, <span id="wiz-success-name"></span></h4>
+                        <p class="bk-muted">We've received your booking. Our front desk will confirm it shortly.</p>
+                        <div id="wiz-ticket"></div>
+                        <p class="bk-muted mt-3" id="wiz-success-cancel"></p>
+                        <div class="bk-actions">
+                            <button type="button" class="bk-btn ghost" id="wiz-print"><span class="material-symbols-outlined">print</span> Save ticket</button>
+                            <a href="my-booking" class="bk-btn"><span class="material-symbols-outlined">confirmation_number</span> My booking</a>
                         </div>
-                        <div>
-                            <label class="block text-xs font-brand font-bold uppercase tracking-wider text-navy mb-1">Last Name *</label>
-                            <input id="wiz-last-name" type="text" placeholder="e.g. Kamau" class="w-full border-2 border-gray-100 rounded-xl p-3 text-sm focus:border-gold focus:ring-0">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-brand font-bold uppercase tracking-wider text-navy mb-1">Email Address *</label>
-                        <input id="wiz-email" type="email" placeholder="e.g. jane@example.com" class="w-full border-2 border-gray-100 rounded-xl p-3 text-sm focus:border-gold focus:ring-0">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-brand font-bold uppercase tracking-wider text-navy mb-1">Phone / WhatsApp Number *</label>
-                        <input id="wiz-phone" type="tel" placeholder="e.g. 0712 345 678" class="w-full border-2 border-gray-100 rounded-xl p-3 text-sm focus:border-gold focus:ring-0">
                     </div>
                 </div>
             </div>
 
-            <!-- Modal Footer Controls -->
-            <div class="p-4 sm:p-6 border-t border-gray-100 flex justify-between items-center bg-gray-50 shrink-0">
-                <button id="wiz-btn-back" onclick="wizardGoBack()" class="px-5 py-2.5 font-ui font-bold text-sm text-gray-500 hover:text-navy hidden transition-colors">
-                    Back
-                </button>
-                <div class="flex-1"></div>
-                <button id="wiz-btn-next" onclick="wizardGoNext()" class="bg-navy hover:bg-gold text-white hover:text-navy px-8 py-3 rounded-xl font-ui font-bold text-sm transition-all shadow-md">
-                    Next Step
-                </button>
+            <div class="bk-foot" id="wiz-foot">
+                <div class="bk-foot-total" id="wiz-foot-total" aria-live="polite"></div>
+                <button type="button" id="wiz-btn-next" class="bk-btn">Continue</button>
             </div>
         </div>
     </div>
@@ -1134,6 +1070,12 @@ include 'includes/public_head.php'; ?>
             });
         }
 
+        // Quick search tabs choose what the search books
+        document.querySelectorAll('[data-quick-service]').forEach(btn => btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-quick-service]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+            document.getElementById('quick-service').value = btn.dataset.quickService;
+        }));
+
         // Quick Search Bar Bridge
         function triggerQuickSearch() {
             const checkIn = document.getElementById('quick-check-in')?.value;
@@ -1200,219 +1142,10 @@ include 'includes/public_head.php'; ?>
             });
         }
 
-        // Multi-Step Reservation Wizard Logic
-        let currentStep = 1;
-        const totalSteps = 4;
-
-        function openBookingWizard(presetService = null) {
-            const modal = document.getElementById('booking-modal');
-            if (!modal) return;
-            modal.classList.remove('hidden');
-            
-            if (presetService) {
-                const radios = document.getElementsByName('service');
-                for (let i = 0; i < radios.length; i++) {
-                    if (radios[i].value === presetService) {
-                        radios[i].checked = true;
-                        break;
-                    }
-                }
-            }
-            showStep(1);
-        }
-
-        function closeBookingWizard() {
-            const modal = document.getElementById('booking-modal');
-            if (modal) modal.classList.add('hidden');
-            setTimeout(() => { showStep(1); }, 250);
-        }
-
-        function updateWizardUI() {
-            const progress = document.getElementById('wizard-progress');
-            if (progress) progress.style.width = ((currentStep / totalSteps) * 100) + '%';
-            
-            const backBtn = document.getElementById('wiz-btn-back');
-            if (backBtn) backBtn.style.display = currentStep > 1 ? 'block' : 'none';
-            
-            const nextBtn = document.getElementById('wiz-btn-next');
-            if (nextBtn) {
-                if (currentStep === totalSteps) {
-                    nextBtn.style.display = 'block';
-                    nextBtn.innerText = 'Confirm Reservation';
-                    nextBtn.classList.add('gold-gradient-bg', 'text-navy');
-                    nextBtn.classList.remove('bg-navy', 'text-white');
-                } else if (currentStep === 3) {
-                    nextBtn.style.display = 'none';
-                    if (backBtn) backBtn.style.display = 'none';
-                } else {
-                    nextBtn.style.display = 'block';
-                    nextBtn.innerText = 'Continue';
-                    nextBtn.classList.remove('gold-gradient-bg', 'text-navy');
-                    nextBtn.classList.add('bg-navy', 'text-white');
-                }
-            }
-
-            const subtitles = {
-                1: 'Step 1: Select Experience',
-                2: 'Step 2: Dates & Guest Count',
-                3: 'Step 3: Checking Live Availability',
-                4: 'Step 4: Guest Credentials'
-            };
-            const subtitleEl = document.getElementById('wizard-subtitle');
-            if (subtitleEl) subtitleEl.innerText = subtitles[currentStep];
-        }
-
-        function showStep(step) {
-            document.querySelectorAll('.wizard-step').forEach(el => el.classList.add('hidden'));
-            const targetEl = document.getElementById('step-' + step);
-            if (targetEl) targetEl.classList.remove('hidden');
-            
-            currentStep = step;
-            updateWizardUI();
-
-            if (step === 3) {
-                const loadingEl = document.getElementById('step3-loading');
-                const optionsEl = document.getElementById('step3-options');
-                if (loadingEl) loadingEl.classList.remove('hidden');
-                if (optionsEl) {
-                    optionsEl.classList.add('hidden');
-                    optionsEl.innerHTML = '';
-                }
-
-                const service = document.querySelector('[name="service"]:checked')?.value || 'Room';
-                const checkIn = document.getElementById('wiz-check-in')?.value || '';
-                const checkOut = document.getElementById('wiz-check-out')?.value || '';
-                const guests = document.getElementById('wiz-guests')?.value || 2;
-
-                fetch('api/public.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'get_availability', service, check_in: checkIn, check_out: checkOut, guests })
-                })
-                .then(r => r.json())
-                .then(json => {
-                    if (loadingEl) loadingEl.classList.add('hidden');
-                    if (optionsEl) optionsEl.classList.remove('hidden');
-                    
-                    if (json.success && json.options && json.options.length > 0) {
-                        let html = '';
-                        json.options.forEach((opt, idx) => {
-                            const checked = idx === 0 ? 'checked' : '';
-                            html += `
-                            <label class="flex items-center justify-between p-4 border-2 border-gray-100 rounded-2xl cursor-pointer hover:border-gold transition-colors">
-                                <div class="flex items-center gap-4">
-                                    <input type="radio" name="target_option" value="${opt.id}" data-total="${opt.total_price}" class="w-5 h-5 text-gold focus:ring-gold" ${checked}>
-                                    <div>
-                                        <span class="font-display font-bold text-base block text-navy">${escHtml(opt.name)}</span>
-                                        <span class="text-xs text-gray-500">${escHtml(opt.description || '')}</span>
-                                    </div>
-                                </div>
-                                <div class="text-right">
-                                    <span class="font-ui font-bold text-gold text-lg block">${escHtml(window.BRAND.currency)} ${Number(opt.total_price).toLocaleString()}</span>
-                                    <span class="text-[10px] uppercase font-brand text-gray-400">Total Rate</span>
-                                </div>
-                            </label>`;
-                        });
-                        optionsEl.innerHTML = html;
-                        const nextBtn = document.getElementById('wiz-btn-next');
-                        if (nextBtn) nextBtn.style.display = 'block';
-                        const backBtn = document.getElementById('wiz-btn-back');
-                        if (backBtn) backBtn.style.display = 'block';
-                    } else {
-                        if (optionsEl) {
-                            optionsEl.innerHTML = '<div class="text-center py-8 text-amber-600 font-ui font-semibold"><span class="material-symbols-outlined text-4xl block mb-2">event_busy</span>No availability found for this selection. Please adjust dates or party size.</div>';
-                        }
-                        const backBtn = document.getElementById('wiz-btn-back');
-                        if (backBtn) backBtn.style.display = 'block';
-                    }
-                })
-                .catch(() => {
-                    if (loadingEl) loadingEl.classList.add('hidden');
-                    if (optionsEl) {
-                        optionsEl.classList.remove('hidden');
-                        optionsEl.innerHTML = '<div class="text-center text-red-500 py-6 font-semibold">Network error fetching availability. Please try again.</div>';
-                    }
-                    const backBtn = document.getElementById('wiz-btn-back');
-                    if (backBtn) backBtn.style.display = 'block';
-                });
-            }
-        }
-
-        function wizardGoNext() {
-            if (currentStep === totalSteps) {
-                const service = document.querySelector('[name="service"]:checked')?.value || 'Room';
-                const checkIn = document.getElementById('wiz-check-in')?.value || '';
-                const checkOut = document.getElementById('wiz-check-out')?.value || '';
-                const guests = document.getElementById('wiz-guests')?.value || 1;
-                const firstName = document.getElementById('wiz-first-name')?.value.trim() || '';
-                const lastName = document.getElementById('wiz-last-name')?.value.trim() || '';
-                const email = document.getElementById('wiz-email')?.value.trim() || '';
-                const phone = document.getElementById('wiz-phone')?.value.trim() || '';
-
-                if (!firstName || !email || !phone) {
-                    Swal.fire({ icon: 'warning', title: 'Details Required', text: 'Please provide your name, email, and telephone number.', confirmButtonColor: window.BRAND.primary });
-                    return;
-                }
-
-                const targetOption = document.querySelector('[name="target_option"]:checked');
-                const target_id = targetOption ? targetOption.value : null;
-                const total = targetOption ? parseFloat(targetOption.getAttribute('data-total')) : 0;
-
-                const nextBtn = document.getElementById('wiz-btn-next');
-                nextBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">sync</span> Finalizing...';
-                nextBtn.disabled = true;
-
-                fetch('api/public.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        action: 'book', service, target_id, total, check_in: checkIn, check_out: checkOut,
-                        guests, first_name: firstName, last_name: lastName, email, phone
-                    })
-                })
-                .then(r => r.json())
-                .then(json => {
-                    if (json.success) {
-                        closeBookingWizard();
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Booking Request Received!',
-                            html: `<p style="color:#6b7280">Thank you, <strong>${escHtml(firstName)}</strong>! We have received your reservation request.</p>
-                                   <div style="margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;text-align:left;font-size:14px">
-                                     <p><strong>Booking Ref:</strong> <span style="color:${window.BRAND.primary};font-weight:700">${escHtml(json.ref)}</span></p>
-                                     <p><strong>Service:</strong> ${escHtml(service)}</p>
-                                     ${json.total > 0 ? `<p><strong>Estimated total:</strong> ${escHtml(window.BRAND.currency)} ${Number(json.total).toLocaleString()}</p>` : ''}
-                                   </div>
-                                   <p style="font-size:12px;color:#9ca3af;margin-top:12px">Please keep your reference. Our front desk will contact you at ${escHtml(email)} to confirm.</p>`,
-                            confirmButtonColor: window.BRAND.primary,
-                            confirmButtonText: 'Done',
-                            customClass: { popup: 'font-ui' }
-                        });
-                    } else {
-                        Swal.fire({ icon: 'error', title: 'Booking Issue', text: json.message, confirmButtonColor: window.BRAND.primary });
-                    }
-                })
-                .catch(() => {
-                    Swal.fire({ icon: 'error', title: 'Connection Error', text: 'Unable to reach the server. Please try again.', confirmButtonColor: window.BRAND.primary });
-                })
-                .finally(() => {
-                    nextBtn.innerHTML = 'Confirm Reservation';
-                    nextBtn.disabled = false;
-                });
-
-            } else {
-                showStep(currentStep + 1);
-            }
-        }
-
-        function wizardGoBack() {
-            if (currentStep > 1) showStep(currentStep - 1);
-        }
-
-        // URL Parameter Trigger
-        if (new URLSearchParams(window.location.search).get('book') === 'true') {
-            setTimeout(() => { openBookingWizard(); }, 400);
-        }
     </script>
+    <script>window.SS_ROOM_IMAGES = <?= json_encode($room_imagery, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="<?= asset_url('assets/js/booking-common.js') ?>?v=1" defer></script>
+    <script src="<?= asset_url('assets/js/booking-wizard.js') ?>?v=1" defer></script>
 </body>
 </html>
