@@ -4,7 +4,7 @@
  * Each step runs once; progress is stored in system_settings.schema_version.
  */
 
-const SKOPESTAY_SCHEMA_VERSION = 6;
+const SKOPESTAY_SCHEMA_VERSION = 7;
 
 function run_migrations($pdo) {
     try {
@@ -99,6 +99,26 @@ function run_migrations($pdo) {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
         $seed = $pdo->prepare("INSERT IGNORE INTO system_settings (setting_key, setting_value, setting_group, description) VALUES (?, ?, ?, ?)");
         $seed->execute(['guest_cancel_hours', '24', 'operations', 'Guests can cancel a pending booking online up to this many hours before arrival (0 = never)']);
+    }
+
+    if ($current < 7) {
+        // Department roles shipped with no permissions; give each its own area.
+        // Only roles that still have none are touched, so a hotel's own choices stay.
+        $defaults = [
+            'Executive Chef'          => ['restaurant_manage'],
+            'Housekeeping Supervisor' => ['rooms_manage'],
+            'Chief Engineer'          => ['rooms_manage'],
+            'Financial Controller'    => ['dashboard_access', 'payments_manage', 'reports_manage'],
+            'Procurement Manager'     => ['reports_manage'],
+            'HR Director'             => ['users_manage'],
+        ];
+        foreach ($defaults as $role => $perms) {
+            $has = $pdo->prepare("SELECT COUNT(*) FROM role_permissions rp JOIN roles r ON r.id = rp.role_id WHERE r.name = ?");
+            $has->execute([$role]);
+            if ((int)$has->fetchColumn() > 0) continue;
+            $one = $pdo->prepare("INSERT IGNORE INTO role_permissions (role_id, permission_id) SELECT r.id, p.id FROM roles r JOIN permissions p ON p.name = ? WHERE r.name = ?");
+            foreach ($perms as $perm) $one->execute([$perm, $role]);
+        }
     }
 
     $pdo->prepare("INSERT INTO system_settings (setting_key, setting_value, setting_group, description)

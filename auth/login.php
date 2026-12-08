@@ -1,12 +1,12 @@
 <?php
 require_once __DIR__ . '/../includes/config.php';
 
-// If already authenticated, redirect straight to dashboard
+// Already signed in: straight to the dashboard
 if (isset($_SESSION['user_id'])) {
     header("Location: ../modules/dashboard");
     exit;
 }
-$page_title = "Sign In | " . brand('hotel_name');
+$page_title = "Sign in | " . brand('hotel_name');
 $pal = brand_palette();
 // Only allow same-site relative redirects after sign-in
 $next = $_GET['next'] ?? '';
@@ -14,536 +14,300 @@ if (!preg_match('#^/[A-Za-z0-9_\-./?=&%]*$#', $next) || strpos($next, '//') !== 
 $reason = $_GET['reason'] ?? '';
 $show_demo = get_setting($pdo, 'show_demo_login', '1') === '1';
 $allow_signup = get_setting($pdo, 'allow_public_signup', '0') === '1';
+
+// One-click demo roles: only the shared demo.* accounts made by tools/demo-logins.php
+$demo_accounts = [];
+$demo_password = '';
+if ($show_demo) {
+    try {
+        $demo_accounts = $pdo->query("SELECT u.username, COALESCE(r.name, u.role) AS role FROM users u
+            LEFT JOIN user_roles ur ON ur.user_id = u.id LEFT JOIN roles r ON r.id = ur.role_id
+            WHERE u.username LIKE 'demo.%' AND u.is_active = 1 ORDER BY u.id")->fetchAll();
+    } catch (Exception $e) { $demo_accounts = []; }
+    $demo_password = get_setting($pdo, 'demo_login_password', '') ?: 'demo1234';
+}
+$demo_meta = [
+    'Hotel Manager'           => ['manage_accounts', 'Everything, day to day'],
+    'Receptionist'            => ['concierge', 'Bookings and check-in'],
+    'Executive Chef'          => ['skillet', 'Kitchen and menu'],
+    'Housekeeping Supervisor' => ['cleaning_services', 'Rooms and cleaning'],
+    'Financial Controller'    => ['account_balance', 'Payments and reports'],
+    'Chief Engineer'          => ['handyman', 'Maintenance jobs'],
+    'HR Director'             => ['badge', 'Staff and payroll'],
+    'Procurement Manager'     => ['inventory_2', 'Stock and suppliers'],
+];
+$short_role = ['Housekeeping Supervisor' => 'Housekeeping', 'Financial Controller' => 'Finance', 'Procurement Manager' => 'Procurement', 'Chief Engineer' => 'Maintenance', 'HR Director' => 'HR', 'Receptionist' => 'Front desk'];
+$bg = get_setting($pdo, 'login_background', '');
+$bg = $bg ? asset_url($bg) : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop';
+$tagline = trim(get_setting($pdo, 'hotel_tagline', 'Where Pure Luxury Meets Intelligent Operations'));
+$tw = preg_split('/\s+/', $tagline);
+$split = max(1, (int)ceil(count($tw) / 2));
 ?>
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title><?= e($page_title) ?></title>
     <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="<?= e($pal['primary']) ?>">
     <?= brand_favicon_tags() ?>
-
-    <!-- Google Fonts: Playfair Display, Montserrat, Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Kaushan+Script&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-
-    <!-- SweetAlert2 -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    <!-- Tailwind CSS with Luxury Theme Tokens -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy: {
-                            DEFAULT: '<?= $pal['primary'] ?>',
-                            dark: '<?= $pal['primary_dark'] ?>',
-                            light: '<?= $pal['primary_light'] ?>',
-                            subtle: '<?= $pal['primary_subtle'] ?>'
-                        },
-                        gold: {
-                            DEFAULT: '<?= $pal['secondary'] ?>',
-                            light: '<?= $pal['secondary_light'] ?>',
-                            dark: '<?= $pal['secondary_dark'] ?>',
-                            accent: '#F59E0B'
-                        },
-                        cream: '#FDFBF7'
-                    },
-                    fontFamily: {
-                        display: ['Playfair Display', 'serif'],
-                        brand: ['Montserrat', 'sans-serif'],
-                        ui: ['Poppins', 'sans-serif'],
-                        sans: ['Inter', 'sans-serif']
-                    },
-                    boxShadow: {
-                        'luxury': '0 20px 40px -15px rgba(11, 19, 43, 0.25)',
-                        'gold-glow': '0 0 25px rgba(212, 175, 55, 0.35)',
-                        'gold-sm': '0 4px 14px rgba(var(--theme-secondary-rgb), 0.25)'
-                    },
-                    animation: {
-                        'slow-zoom': 'slowZoom 28s ease-in-out infinite alternate',
-                        'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite'
-                    },
-                    keyframes: {
-                        slowZoom: {
-                            '0%': { transform: 'scale(1)' },
-                            '100%': { transform: 'scale(1.08)' }
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-                            '50%': { opacity: '0.8', transform: 'scale(1.03)' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
         <?= brand_css_vars() ?>
-        html, body {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-            background-color: var(--theme-primary);
-        }
-        @media (min-width: 1024px) {
-            html, body {
-                overflow: hidden !important;
-            }
-        }
-        .font-luxury {
-            font-family: 'Playfair Display', serif;
-        }
-        .gold-gradient-text {
-            background: linear-gradient(135deg, var(--theme-secondary-light) 0%, var(--theme-secondary) 50%, var(--theme-secondary-dark) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .gold-gradient-bg {
-            background: linear-gradient(135deg, var(--theme-secondary-light) 0%, var(--theme-secondary) 60%, var(--theme-secondary-dark) 100%);
-        }
-        .gold-gradient-btn {
-            background: linear-gradient(135deg, var(--theme-secondary) 0%, var(--theme-secondary-dark) 100%);
-            color: var(--theme-on-secondary) !important;
-            transition: all 0.3s ease;
-        }
-        .gold-gradient-btn:hover {
-            background: linear-gradient(135deg, var(--theme-secondary-light) 0%, var(--theme-secondary) 70%, var(--theme-secondary-dark) 100%);
-            box-shadow: 0 8px 20px -4px rgba(var(--theme-secondary-rgb), 0.4);
-        }
-        .glass-dark-badge {
-            background: rgba(var(--theme-primary-rgb), 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(var(--theme-secondary-rgb), 0.25);
-        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; min-height: 100%; }
+        body { font-family: 'Inter', system-ui, sans-serif; color: var(--theme-primary); background: #fff; -webkit-font-smoothing: antialiased; }
+        a { color: inherit; }
+        .material-symbols-outlined { font-variation-settings: 'wght' 400; line-height: 1; }
+
+        .lg-wrap { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+        @media (min-width: 1024px) { .lg-wrap { grid-template-columns: 1.15fr 1fr; height: 100vh; } }
+
+        /* Left: photo panel */
+        .lg-art { display: none; position: relative; overflow: hidden; color: #fff; padding: 44px 52px; flex-direction: column; justify-content: space-between; }
+        @media (min-width: 1024px) { .lg-art { display: flex; } }
+        .lg-art img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.03); }
+        .lg-art .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--theme-primary-rgb), .94) 0%, rgba(var(--theme-primary-rgb), .7) 50%, rgba(var(--theme-primary-rgb), .3) 100%), linear-gradient(0deg, rgba(var(--theme-primary-rgb), .7), transparent 45%); }
+        .lg-art > * { position: relative; }
+        .lg-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .lg-brand .logo { width: 46px; height: 46px; border-radius: 14px; background: #fff; padding: 5px; display: flex; align-items: center; justify-content: center; }
+        .lg-brand .logo img { width: 100%; height: 100%; object-fit: contain; }
+        .lg-brand b { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+        .lg-brand small { display: block; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; opacity: .7; margin-top: 2px; }
+        .lg-art .script { font-family: 'Kaushan Script', cursive; color: var(--theme-secondary); font-size: 1.7rem; margin: 0 0 10px; }
+        .lg-art h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(2.2rem, 3.4vw, 3.3rem); line-height: 1.08; letter-spacing: -.03em; margin: 0 0 16px; max-width: 34rem; }
+        .lg-art h2 em { font-family: 'Kaushan Script', cursive; font-style: normal; font-weight: 400; color: var(--theme-secondary); letter-spacing: 0; }
+        .lg-art p.lead { max-width: 30rem; color: rgba(255,255,255,.82); line-height: 1.6; margin: 0 0 30px; }
+        .lg-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; max-width: 34rem; }
+        .lg-points div { display: flex; gap: 10px; align-items: flex-start; }
+        .lg-points .ic { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; }
+        .lg-points .ic span { font-size: 20px; }
+        .lg-points b { display: block; font-size: .85rem; }
+        .lg-points small { font-size: .74rem; color: rgba(255,255,255,.7); }
+        .lg-art-foot { font-size: .75rem; color: rgba(255,255,255,.65); display: flex; align-items: center; gap: 6px; }
+
+        /* Right: form */
+        .lg-side { display: flex; flex-direction: column; padding: 22px 22px 18px; background: #fff; }
+        @media (min-width: 640px) { .lg-side { padding: 28px 40px 20px; } }
+        @media (min-width: 1024px) { .lg-side { overflow-y: auto; } }
+        .lg-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .lg-back { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 600; color: #64748b; text-decoration: none; }
+        .lg-back span.b { width: 34px; height: 34px; border-radius: 12px; border: 1px solid #e5e9f0; display: inline-flex; align-items: center; justify-content: center; transition: background .15s, color .15s; }
+        .lg-back:hover span.b { background: var(--theme-primary); color: #fff; border-color: var(--theme-primary); }
+        .lg-mobile-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; }
+        .lg-mobile-brand img { width: 30px; height: 30px; object-fit: contain; }
+        @media (min-width: 1024px) { .lg-mobile-brand { display: none; } }
+
+        .lg-main { width: 100%; max-width: 410px; margin: auto; padding: 26px 0 18px; }
+        .lg-main h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.85rem; letter-spacing: -.02em; margin: 0; }
+        .lg-main .sub { color: #64748b; font-size: .9rem; margin: 6px 0 22px; }
+        .lg-alert { display: flex; gap: 8px; align-items: flex-start; padding: 11px 13px; border-radius: 14px; font-size: .82rem; font-weight: 500; margin-bottom: 16px; line-height: 1.45; }
+        .lg-alert .material-symbols-outlined { font-size: 18px; }
+        .lg-alert.warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+        .lg-alert.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .lg-alert.bad { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+
+        .lg-label { display: flex; justify-content: space-between; align-items: baseline; font-size: .8rem; font-weight: 600; margin-bottom: 7px; }
+        .lg-label a { font-weight: 500; color: var(--theme-primary); opacity: .75; text-decoration: none; }
+        .lg-label a:hover { opacity: 1; text-decoration: underline; }
+        .lg-field { position: relative; margin-bottom: 16px; }
+        .lg-field > .material-symbols-outlined { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #94a3b8; pointer-events: none; }
+        .lg-input { width: 100%; padding: 13px 14px 13px 44px; border: 1.5px solid #e5e9f0; border-radius: 14px; font: inherit; font-size: .92rem; color: var(--theme-primary); background: #fafbfd; transition: border-color .15s, background .15s, box-shadow .15s; }
+        .lg-input:focus { outline: none; border-color: var(--theme-primary); background: #fff; box-shadow: 0 0 0 4px rgba(var(--theme-primary-rgb), .08); }
+        .lg-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; background: transparent; color: #94a3b8; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .lg-eye:hover { color: var(--theme-primary); background: #f1f5f9; }
+        .lg-check { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: #475569; margin: 2px 0 20px; cursor: pointer; width: fit-content; }
+        .lg-check input { width: 17px; height: 17px; accent-color: var(--theme-primary); }
+        .lg-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 18px; border: 0; border-radius: 14px; cursor: pointer; font: inherit; font-weight: 700; font-size: .95rem;
+                  background: var(--theme-primary); color: #fff; box-shadow: 0 14px 28px -14px rgba(var(--theme-primary-rgb), .8); transition: transform .15s, opacity .15s; }
+        .lg-btn:hover { transform: translateY(-1px); }
+        .lg-btn:disabled { opacity: .7; cursor: wait; transform: none; }
+        .lg-btn .material-symbols-outlined { font-size: 20px; }
+        .lg-msg { font-size: .84rem; color: #be123c; margin: -4px 0 14px; display: flex; gap: 6px; align-items: flex-start; }
+        .lg-msg[hidden] { display: none; }
+        .lg-signup { text-align: center; font-size: .85rem; color: #64748b; margin-top: 18px; }
+        .lg-signup a { font-weight: 700; color: var(--theme-primary); }
+
+        .lg-or { display: flex; align-items: center; gap: 12px; color: #94a3b8; font-size: .78rem; margin: 26px 0 14px; }
+        .lg-or::before, .lg-or::after { content: ''; flex: 1; height: 1px; background: #eef1f5; }
+        .lg-demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .lg-demo { display: flex; align-items: center; gap: 10px; padding: 10px 11px; border: 1.5px solid #eef1f5; border-radius: 14px; background: #fff; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: border-color .15s, box-shadow .15s, transform .15s; min-width: 0; }
+        .lg-demo:hover { border-color: var(--theme-primary); box-shadow: 0 10px 22px -16px rgba(var(--theme-primary-rgb), .8); transform: translateY(-1px); }
+        .lg-demo:disabled { opacity: .6; cursor: wait; }
+        .lg-demo .ic { width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(var(--theme-secondary-rgb), .16); color: var(--theme-primary); }
+        .lg-demo .ic span { font-size: 19px; }
+        .lg-demo b { display: block; font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .lg-demo small { display: block; font-size: .7rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .lg-demo.busy .ic span { animation: lgSpin 1s linear infinite; }
+        @keyframes lgSpin { to { transform: rotate(360deg); } }
+        .lg-demo-note { font-size: .74rem; color: #94a3b8; text-align: center; margin: 10px 0 0; }
+
+        .lg-foot { text-align: center; font-size: .75rem; color: #94a3b8; }
+        .lg-foot a { text-decoration: none; margin: 0 6px; }
+        .lg-foot a:hover { color: var(--theme-primary); }
+        :focus-visible { outline: 2px solid var(--theme-secondary); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
     </style>
 </head>
-<body class="h-full w-full flex antialiased text-gray-800 selection:bg-gold/30 selection:text-navy">
+<body>
+<div class="lg-wrap">
 
-    <!-- Main Viewport Wrapper: Exactly 100vh on Desktop, scrollable on mobile if needed -->
-    <div class="w-full h-full min-h-screen lg:min-h-0 lg:h-screen flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
-
-        <!-- =========================================================================
-             LEFT PANEL: CINEMATIC RESORT SHOWCASE (Desktop & Large Screens)
-             ========================================================================= -->
-        <div class="hidden lg:flex lg:w-7/12 h-full relative flex-col justify-between p-8 xl:p-12 overflow-hidden bg-navy select-none">
-            
-            <!-- High-Res Luxury Background Imagery -->
-            <div class="absolute inset-0 z-0">
-                <img src="<?= e(get_setting($pdo, 'login_background', '') ? asset_url(get_setting($pdo, 'login_background', '')) : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop') ?>" 
-                     alt="<?= e(brand('hotel_name')) ?> exterior" 
-                     class="w-full h-full object-cover animate-slow-zoom opacity-55">
-                <!-- Multi-layer cinematic vignette -->
-                <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-navy/40"></div>
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(var(--theme-secondary-rgb),0.15),transparent_70%)]"></div>
-            </div>
-
-            <!-- Top Left: Brand Header with Logo -->
-            <div class="relative z-10 flex items-center justify-between">
-                <a href="../" class="inline-flex items-center gap-3 group">
-                    <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-white/95 p-1 shadow-lg border border-gold/40 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                        <img src="<?= e(brand_logo_url()) ?>" alt="<?= e(brand('hotel_name')) ?> logo" class="w-full h-full object-contain">
-                    </div>
-                    <div>
-                        <div class="font-display font-bold text-xl xl:text-2xl text-white tracking-tight leading-none">
-                            <?= brand_wordmark() ?>
-                        </div>
-                        <div class="text-[9px] xl:text-[10px] font-brand font-semibold text-gray-300 tracking-[0.25em] uppercase mt-0.5">
-                            <?= e(brand('erp_subtitle')) ?>
-                        </div>
-                    </div>
-                </a>
-
-                <div class="glass-dark-badge px-3.5 py-1 rounded-full flex items-center gap-2 border border-gold/30">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span class="text-[11px] font-brand tracking-wider uppercase text-gold font-bold">5-Star Verified</span>
-                </div>
-            </div>
-
-            <!-- Middle Left: Editorial Luxury Quote & Vision -->
-            <div class="relative z-10 max-w-lg xl:max-w-xl my-auto py-4">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-gold text-[11px] font-brand font-semibold tracking-widest uppercase mb-4 shadow-sm">
-                    <span class="material-symbols-outlined text-[15px]">stars</span>
-                    Forbes Hospitality Standards
-                </div>
-                
-                <h2 class="text-3xl xl:text-4xl font-luxury font-bold text-white leading-snug mb-3">
-                    <?php
-                    // Second half of the tagline gets the accent treatment
-                    $tw = preg_split('/\s+/', trim(get_setting($pdo, 'hotel_tagline', 'Where Pure Luxury Meets Intelligent Operations')));
-                    $split = max(1, (int)ceil(count($tw) / 2));
-                    echo e(implode(' ', array_slice($tw, 0, $split)));
-                    if (count($tw) > $split) echo ' <span class="gold-gradient-text italic font-normal">' . e(implode(' ', array_slice($tw, $split))) . '</span>';
-                    ?>
-                </h2>
-                
-                <p class="text-gray-300 text-xs xl:text-sm font-light leading-relaxed mb-6">
-                    Seamlessly orchestrate guest reservations, banquets, housekeeping turnover, procurement lifecycles, and double-entry financial ledgers through one unified enterprise ecosystem.
-                </p>
-
-                <!-- Value Highlights Grid -->
-                <div class="grid grid-cols-3 gap-3 pt-3 border-t border-white/15">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-[18px]">room_service</span>
-                        </div>
-                        <div>
-                            <div class="text-white font-bold text-xs">Real-time</div>
-                            <div class="text-gray-400 text-[10px]">Guest Folios</div>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-[18px]">cleaning_services</span>
-                        </div>
-                        <div>
-                            <div class="text-white font-bold text-xs">Smart CMMS</div>
-                            <div class="text-gray-400 text-[10px]">Auto Turnover</div>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-[18px]">account_balance</span>
-                        </div>
-                        <div>
-                            <div class="text-white font-bold text-xs">Audited GL</div>
-                            <div class="text-gray-400 text-[10px]">P&L Analytics</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom Left: Security Assurance Footer -->
-            <div class="relative z-10 flex items-center justify-between text-[11px] text-gray-400 pt-3 border-t border-white/10 font-sans">
-                <div class="flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-[16px] text-emerald-400">lock</span>
-                    <span>256-Bit TLS Encryption & Role-Based RBAC Protection</span>
-                </div>
-                <span><?= e(brand_short_name()) ?> Core v2.6.0</span>
+    <!-- Photo panel (desktop) -->
+    <aside class="lg-art" aria-hidden="true">
+        <img class="bg" src="<?= e($bg) ?>" alt="">
+        <div class="shade"></div>
+        <a href="../" class="lg-brand" tabindex="-1">
+            <span class="logo"><img src="<?= e(brand_logo_url()) ?>" alt=""></span>
+            <span><b><?= e(brand('brand_word_1')) ?><span style="color:var(--theme-secondary)"><?= e(brand('brand_word_2')) ?></span></b><small><?= e(brand('erp_subtitle')) ?></small></span>
+        </a>
+        <div>
+            <p class="script">Welcome back</p>
+            <h2><?= e(implode(' ', array_slice($tw, 0, $split))) ?><?php if (count($tw) > $split): ?> <em><?= e(implode(' ', array_slice($tw, $split))) ?></em><?php endif; ?></h2>
+            <p class="lead">Bookings, front desk, restaurant, housekeeping, stock and accounts for <?= e(brand('hotel_name')) ?>, in one place.</p>
+            <div class="lg-points">
+                <div><span class="ic"><span class="material-symbols-outlined">event_available</span></span><span><b>Live bookings</b><small>Rooms, venues, dining</small></span></div>
+                <div><span class="ic"><span class="material-symbols-outlined">point_of_sale</span></span><span><b>Restaurant POS</b><small>Orders to kitchen</small></span></div>
+                <div><span class="ic"><span class="material-symbols-outlined">monitoring</span></span><span><b>Clear reports</b><small>Sales and stock</small></span></div>
             </div>
         </div>
+        <div class="lg-art-foot"><span class="material-symbols-outlined" style="font-size:16px">lock</span> Encrypted connection · each role sees only what it needs</div>
+    </aside>
 
-        <!-- =========================================================================
-             RIGHT PANEL: MODERN LUXURY LOGIN CARD (Strictly Viewport Fitted)
-             ========================================================================= -->
-        <div class="w-full lg:w-5/12 h-full flex flex-col justify-between p-5 sm:p-7 xl:p-9 bg-[#FDFBF7] relative overflow-y-auto lg:overflow-hidden">
-            
-            <!-- Top Controls (Back Link & Brand Pill) -->
-            <div class="flex items-center justify-between shrink-0 mb-2">
-                <a href="../" class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-navy transition-all duration-200 group">
-                    <div class="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center group-hover:bg-navy group-hover:text-gold transition-colors shadow-sm">
-                        <span class="material-symbols-outlined text-[16px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
-                    </div>
-                    <span>Back to Website</span>
-                </a>
-
-                <div class="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                    <span>System Active</span>
-                </div>
-            </div>
-
-            <!-- Main Authentication Card Form Container (Centered, proportional) -->
-            <div class="max-w-sm w-full mx-auto my-auto shrink-0 py-1">
-
-                <!-- Logo & Heading Section -->
-                <div class="text-center mb-3 xl:mb-4">
-                    <!-- Brand Logo Showcase with Luxury Halo -->
-                    <div class="relative inline-block mb-2">
-                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white shadow-luxury p-2 border border-amber-200/60 flex items-center justify-center mx-auto transition-transform duration-300 hover:scale-105">
-                            <img src="<?= e(brand_logo_url()) ?>"
-                                 alt="<?= e(brand('hotel_name')) ?> logo"
-                                 class="w-full h-full object-contain filter drop-shadow-sm">
-                        </div>
-                        <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-navy text-gold flex items-center justify-center shadow-md ring-2 ring-white">
-                            <span class="material-symbols-outlined text-[12px]">verified</span>
-                        </div>
-                    </div>
-
-                    <h1 class="text-xl sm:text-2xl font-luxury font-bold text-navy tracking-tight leading-tight">
-                        Welcome to <span class="text-navy"><?= brand_wordmark() ?></span>
-                    </h1>
-                    <p class="text-xs text-gray-500 mt-1 font-sans font-normal">
-                        Sign in to access your administrative suite & guest portal
-                    </p>
-                </div>
-
-                <?php if ($reason === 'timeout'): ?>
-                <div class="mb-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-semibold flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-[16px]">schedule</span> You were signed out after a period of inactivity.
-                </div>
-                <?php elseif (isset($_GET['welcome'])): ?>
-                <div class="mb-3 px-3 py-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[12px] font-semibold flex items-start gap-1.5">
-                    <span class="material-symbols-outlined text-[16px]">celebration</span>
-                    <span>Your hotel is ready! Sign in with the username and password you just chose<?= function_exists('tenant') && tenant() && tenant()['state'] === 'trial' ? '. Your free trial runs for ' . (int)tenant()['days_left'] . ' days' : '' ?>. Bookmark this page: it is your staff sign-in.</span>
-                </div>
-                <?php elseif ($reason === 'disabled'): ?>
-                <div class="mb-3 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-[16px]">block</span> This account has been deactivated. Contact your administrator.
-                </div>
-                <?php endif; ?>
-
-                <?php if ($show_demo): ?>
-                <!-- Quick Demo 1-Click Autofill Pill -->
-                <div class="mb-3">
-                    <button type="button" 
-                            id="demoAdminBtn" 
-                            class="w-full py-1.5 px-3 rounded-lg bg-amber-50/80 hover:bg-amber-100 border border-amber-200/80 text-amber-900 text-[11px] font-semibold flex items-center justify-between transition-all duration-200 shadow-sm group">
-                        <div class="flex items-center gap-1.5">
-                            <span class="material-symbols-outlined text-[15px] text-amber-600 group-hover:scale-110 transition-transform">key</span>
-                            <span>Demo: <strong class="text-navy">admin</strong> / <strong class="text-navy">admin123</strong></span>
-                        </div>
-                        <span class="text-[10px] uppercase tracking-wider text-amber-700 bg-white px-1.5 py-0.5 rounded border border-amber-200 group-hover:bg-amber-600 group-hover:text-white transition-colors">
-                            Autofill
-                        </span>
-                    </button>
-                </div>
-                <?php endif; ?>
-
-                <!-- Login Form -->
-                <form id="loginForm" class="space-y-3" autocomplete="on">
-                    
-                    <!-- Username or Email Field -->
-                    <div>
-                        <label for="username" class="block text-[11px] font-bold uppercase tracking-wider text-gray-700 mb-1">
-                            Username or Email
-                        </label>
-                        <div class="relative group">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-gold transition-colors">
-                                <span class="material-symbols-outlined text-[18px]">person</span>
-                            </div>
-                            <input type="text" 
-                                   id="username" 
-                                   value="<?= e(preg_replace('/[^a-z0-9._]/', '', strtolower((string)($_GET['u'] ?? '')))) ?>"
-                                   name="username" 
-                                   required 
-                                   autocomplete="username"
-                                   placeholder="Username or email address" 
-                                   class="w-full pl-9 pr-3 py-2 bg-white border border-gray-200 rounded-lg text-xs font-medium text-navy placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all shadow-sm">
-                        </div>
-                    </div>
-
-                    <!-- Password Field -->
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label for="password" class="block text-[11px] font-bold uppercase tracking-wider text-gray-700">
-                                Password
-                            </label>
-                            <a href="#" id="forgotPassBtn" class="text-[11px] font-medium text-gold hover:text-gold-dark hover:underline transition-colors">
-                                Forgot?
-                            </a>
-                        </div>
-                        <div class="relative group">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-gold transition-colors">
-                                <span class="material-symbols-outlined text-[18px]">lock</span>
-                            </div>
-                            <input type="password" 
-                                   id="password" 
-                                   name="password" 
-                                   required 
-                                   autocomplete="current-password"
-                                   placeholder="••••••••••••" 
-                                   class="w-full pl-9 pr-10 py-2 bg-white border border-gray-200 rounded-lg text-xs font-medium text-navy placeholder-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all shadow-sm">
-                            
-                            <!-- Toggle Password Visibility -->
-                            <button type="button" 
-                                    id="togglePassword" 
-                                    aria-label="Toggle password visibility"
-                                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-navy transition-colors focus:outline-none">
-                                <span class="material-symbols-outlined text-[18px]">visibility</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Remember Me Option -->
-                    <div class="flex items-center justify-between pt-0.5">
-                        <label class="flex items-center gap-1.5 cursor-pointer select-none">
-                            <input type="checkbox" 
-                                   id="remember" 
-                                   name="remember" 
-                                   class="w-3.5 h-3.5 rounded text-navy border-gray-300 focus:ring-gold/40 focus:ring-offset-0 cursor-pointer">
-                            <span class="text-xs text-gray-600 font-medium">Keep me signed in</span>
-                        </label>
-                    </div>
-
-                    <!-- Submit CTA Button -->
-                    <button type="submit" 
-                            id="submitBtn" 
-                            class="w-full py-2.5 px-4 rounded-lg gold-gradient-btn text-navy font-bold text-xs tracking-wide shadow-gold-sm hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-1.5 mt-4 cursor-pointer">
-                        <span class="material-symbols-outlined text-[18px]">login</span>
-                        <span>Sign In to Portal</span>
-                    </button>
-                </form>
-
-                <?php if ($allow_signup): ?>
-                <!-- Create Account Link -->
-                <div class="text-center pt-3 mt-3 border-t border-gray-200/80">
-                    <p class="text-[11px] text-gray-500 font-medium">
-                        Don't have an enterprise account? 
-                        <a href="signup" class="text-navy font-bold hover:text-gold transition-colors inline-flex items-center gap-0.5">
-                            <span>Create an Account</span>
-                            <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
-                        </a>
-                    </p>
-                </div>
-                <?php endif; ?>
-            </div>
-
-            <!-- Footer / Copyright (Compact, strictly anchored) -->
-            <div class="text-center pt-2 shrink-0 text-[11px] text-gray-400 font-sans">
-                <p>&copy; <?= date('Y') ?> <?= e(brand('hotel_name')) ?>.</p>
-                <div class="flex justify-center items-center gap-3 mt-1 text-gray-400 text-[10px]">
-                    <a href="../terms" class="hover:text-gray-600 transition-colors">Terms</a>
-                    <span>•</span>
-                    <a href="mailto:<?= e(get_setting($pdo, 'support_email', 'support@skopestay.com')) ?>" class="hover:text-gray-600 transition-colors">IT Support</a>
-                    <span>•</span>
-                    <a href="../" class="hover:text-gray-600 transition-colors">Guest Portal</a>
-                </div>
-            </div>
+    <!-- Sign-in -->
+    <main class="lg-side">
+        <div class="lg-top">
+            <a href="../" class="lg-back"><span class="b"><span class="material-symbols-outlined" style="font-size:18px">arrow_back</span></span> Back to website</a>
+            <a href="../" class="lg-mobile-brand"><img src="<?= e(brand_logo_url()) ?>" alt=""><span><?= e(brand_short_name()) ?></span></a>
         </div>
 
-    </div>
+        <div class="lg-main">
+            <h1>Sign in</h1>
+            <p class="sub">Staff access to <?= e(brand('hotel_name')) ?>.</p>
 
-    <!-- Client-Side Authentication Handler -->
-    <script>
-        // Password Visibility Toggle
-        const toggleBtn = document.getElementById('togglePassword');
-        const passInput = document.getElementById('password');
-        
-        toggleBtn.addEventListener('click', () => {
-            const isPassword = passInput.getAttribute('type') === 'password';
-            passInput.setAttribute('type', isPassword ? 'text' : 'password');
-            toggleBtn.querySelector('span').textContent = isPassword ? 'visibility_off' : 'visibility';
-        });
+            <?php if ($reason === 'timeout'): ?>
+            <div class="lg-alert warn"><span class="material-symbols-outlined">schedule</span> You were signed out after a period of inactivity.</div>
+            <?php elseif (isset($_GET['welcome'])): ?>
+            <div class="lg-alert ok"><span class="material-symbols-outlined">celebration</span>
+                <span>Your hotel is ready! Sign in with the username and password you just chose<?= function_exists('tenant') && tenant() && tenant()['state'] === 'trial' ? '. Your free trial runs for ' . (int)tenant()['days_left'] . ' days' : '' ?>. Bookmark this page: it is your staff sign-in.</span></div>
+            <?php elseif ($reason === 'disabled'): ?>
+            <div class="lg-alert bad"><span class="material-symbols-outlined">block</span> This account has been deactivated. Contact your administrator.</div>
+            <?php endif; ?>
 
-        // Demo Admin 1-Click Autofill
-        const demoBtn = document.getElementById('demoAdminBtn');
-        if (demoBtn) demoBtn.addEventListener('click', () => {
-            const userInput = document.getElementById('username');
-            userInput.value = 'admin';
-            passInput.value = <?= $show_demo ? "'admin123'" : "''" ?>;
-            
-            // Visual feedback
-            userInput.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50/50');
-            passInput.classList.add('ring-2', 'ring-amber-400', 'bg-amber-50/50');
-            setTimeout(() => {
-                userInput.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50/50');
-                passInput.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-50/50');
-            }, 1000);
+            <form id="loginForm" autocomplete="on" novalidate>
+                <label class="lg-label" for="username"><span>Username or email</span></label>
+                <div class="lg-field">
+                    <span class="material-symbols-outlined">person</span>
+                    <input class="lg-input" type="text" id="username" name="username" required autocomplete="username" placeholder="e.g. jane or jane@hotel.com"
+                           value="<?= e(preg_replace('/[^a-z0-9._]/', '', strtolower((string)($_GET['u'] ?? '')))) ?>">
+                </div>
+                <label class="lg-label" for="password"><span>Password</span><a href="#" id="forgotPassBtn">Forgot password?</a></label>
+                <div class="lg-field">
+                    <span class="material-symbols-outlined">lock</span>
+                    <input class="lg-input" type="password" id="password" name="password" required autocomplete="current-password" placeholder="Your password" style="padding-right:50px">
+                    <button type="button" class="lg-eye" id="togglePassword" aria-label="Show password" aria-pressed="false"><span class="material-symbols-outlined" style="font-size:20px">visibility</span></button>
+                </div>
+                <p class="lg-msg" id="loginMsg" role="alert" hidden></p>
+                <label class="lg-check"><input type="checkbox" id="remember" name="remember"> Keep me signed in</label>
+                <button type="submit" class="lg-btn" id="submitBtn"><span>Sign in</span><span class="material-symbols-outlined">arrow_forward</span></button>
+            </form>
 
-            const Toast = Swal.mixin({
-                toast: true,
-                position: 'top-end',
-                showConfirmButton: false,
-                timer: 1800,
-                timerProgressBar: true
-            });
-            Toast.fire({
-                icon: 'info',
-                title: 'Demo admin credentials loaded'
-            });
-        });
+            <p class="lg-msg" id="forgotInfo" hidden style="color:#475569;margin-top:14px">
+                <span class="material-symbols-outlined" style="font-size:18px">info</span>
+                <span>Passwords are reset by your hotel administrator.<?php $se = get_setting($pdo, 'support_email', ''); if ($se): ?> Or email <a href="mailto:<?= e($se) ?>"><?= e($se) ?></a>.<?php endif; ?></span>
+            </p>
 
-        // Forgot Password Modal
-        document.getElementById('forgotPassBtn').addEventListener('click', (e) => {
-            e.preventDefault();
-            Swal.fire({
-                icon: 'info',
-                title: 'Password Recovery',
-                html: `
-                    <div class="text-left text-sm space-y-2 text-gray-600 mt-2">
-                        <p>For security reasons, enterprise passwords must be reset via your Property Administrator or IT Operations.</p>
-                        <div class="p-3 bg-gray-50 rounded-lg border border-gray-200 font-mono text-xs text-gray-800">
-                            <strong>IT Desk:</strong> <?= e(get_setting($pdo, 'support_email', 'support@skopestay.com')) ?><br>
-                            <strong>Phone:</strong> <?= e(get_setting($pdo, 'contact_phone', '')) ?>
-                        </div>
-                    </div>
-                `,
-                confirmButtonText: 'Understood',
-                confirmButtonColor: '<?= $pal['primary'] ?>'
-            });
-        });
+            <?php if ($demo_accounts): ?>
+            <div class="lg-or">or explore the demo as</div>
+            <div class="lg-demo-grid">
+                <?php foreach ($demo_accounts as $d): [$ic, $what] = $demo_meta[$d['role']] ?? ['person', 'Staff access']; ?>
+                <button type="button" class="lg-demo" data-demo-user="<?= e($d['username']) ?>">
+                    <span class="ic"><span class="material-symbols-outlined"><?= $ic ?></span></span>
+                    <span style="min-width:0"><b><?= e($short_role[$d['role']] ?? $d['role']) ?></b><small><?= e($what) ?></small></span>
+                </button>
+                <?php endforeach; ?>
+            </div>
+            <p class="lg-demo-note">One click signs you in. Demo accounts are shared, so settings and accounts are read-only.</p>
+            <?php endif; ?>
 
-        // Form Submission with Feedback
-        document.getElementById('loginForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const btn = document.getElementById('submitBtn');
-            const originalHTML = btn.innerHTML;
+            <?php if ($allow_signup): ?>
+            <p class="lg-signup">New here? <a href="signup">Create an account</a></p>
+            <?php endif; ?>
+        </div>
 
-            // Loading state
-            btn.innerHTML = `
-                <span class="material-symbols-outlined animate-spin text-[18px]">sync</span>
-                <span>Authenticating...</span>
-            `;
-            btn.classList.add('opacity-80', 'cursor-wait');
-            btn.disabled = true;
+        <div class="lg-foot">
+            &copy; <?= date('Y') ?> <?= e(brand('hotel_name')) ?>
+            <div style="margin-top:4px"><a href="../terms">Terms</a><a href="../privacy">Privacy</a><a href="../">Website</a></div>
+        </div>
+    </main>
+</div>
 
-            const formData = new FormData(this);
-            const data = Object.fromEntries(formData.entries());
+<script>
+(function () {
+    const NEXT = <?= json_encode($next ?: '../modules/dashboard') ?>;
+    const DEMO_PASS = <?= json_encode($demo_accounts ? $demo_password : '') ?>;
+    const form = document.getElementById('loginForm'), btn = document.getElementById('submitBtn'), msg = document.getElementById('loginMsg');
+    const pass = document.getElementById('password'), eye = document.getElementById('togglePassword');
 
-            try {
-                const res = await fetch('../api/auth.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(data)
-                });
-                const json = await res.json();
+    eye.addEventListener('click', () => {
+        const show = pass.type === 'password';
+        pass.type = show ? 'text' : 'password';
+        eye.setAttribute('aria-pressed', String(show));
+        eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        eye.querySelector('span').textContent = show ? 'visibility_off' : 'visibility';
+    });
+    document.getElementById('forgotPassBtn').addEventListener('click', e => {
+        e.preventDefault();
+        const info = document.getElementById('forgotInfo'); info.hidden = !info.hidden;
+    });
 
-                if (json.success) {
-                    btn.innerHTML = `
-                        <span class="material-symbols-outlined text-[18px]">check_circle</span>
-                        <span>Authorized! Redirecting...</span>
-                    `;
-                    btn.classList.remove('gold-gradient-btn', 'text-navy');
-                    btn.classList.add('bg-emerald-600', 'text-white');
+    function showError(text) {
+        msg.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px">error</span><span></span>';
+        msg.lastChild.textContent = text; msg.hidden = false;
+    }
 
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Welcome Back!',
-                        text: 'Authentication successful. Preparing your workspace...',
-                        showConfirmButton: false,
-                        timer: 1200,
-                        timerProgressBar: true
-                    }).then(() => {
-                        window.location.href = <?= json_encode($next ?: '../modules/dashboard') ?>;
-                    });
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Authentication Failed',
-                        text: json.message || 'Invalid username or password.',
-                        confirmButtonText: 'Try Again',
-                        confirmButtonColor: '<?= $pal['primary'] ?>'
-                    });
-                    btn.innerHTML = originalHTML;
-                    btn.classList.remove('opacity-80', 'cursor-wait');
-                    btn.disabled = false;
-                }
-            } catch (err) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Connection Error',
-                    text: 'Unable to reach the authentication server. Please check your connection.',
-                    confirmButtonText: 'Retry',
-                    confirmButtonColor: '<?= $pal['primary'] ?>'
-                });
-                btn.innerHTML = originalHTML;
-                btn.classList.remove('opacity-80', 'cursor-wait');
-                btn.disabled = false;
-            }
-        });
-    </script>
+    async function signIn(body) {
+        const res = await fetch('../api/auth.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        return res.json();
+    }
+
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        msg.hidden = true;
+        const data = Object.fromEntries(new FormData(form).entries());
+        if (!data.username.trim() || !data.password) { showError('Enter your username and password.'); return; }
+        const html = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="material-symbols-outlined" style="animation:lgSpin 1s linear infinite">progress_activity</span><span>Signing in…</span>';
+        try {
+            const json = await signIn(data);
+            if (json.success) { btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span><span>Signed in</span>'; location.href = NEXT; return; }
+            showError(json.message || 'Incorrect username or password.');
+        } catch (err) {
+            showError('We could not reach the server. Check your connection and try again.');
+        }
+        btn.disabled = false; btn.innerHTML = html;
+    });
+
+    document.querySelectorAll('[data-demo-user]').forEach(b => b.addEventListener('click', async () => {
+        const all = document.querySelectorAll('[data-demo-user]'), icon = b.querySelector('.ic span'), was = icon.textContent;
+        all.forEach(x => { x.disabled = true; });
+        b.classList.add('busy'); icon.textContent = 'progress_activity';
+        msg.hidden = true;
+        try {
+            const json = await signIn({ username: b.dataset.demoUser, password: DEMO_PASS });
+            if (json.success) { location.href = NEXT; return; }
+            showError(json.message || 'The demo sign-in did not work. Please try again.');
+        } catch (err) {
+            showError('We could not reach the server. Check your connection and try again.');
+        }
+        all.forEach(x => { x.disabled = false; });
+        b.classList.remove('busy'); icon.textContent = was;
+    }));
+})();
+</script>
 </body>
 </html>

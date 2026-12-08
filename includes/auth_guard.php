@@ -124,6 +124,13 @@ if (!$__is_cli && in_array($__dir, ['modules', 'api'], true)) {
             exit;
         }
         elseif (array_key_exists($__script, MODULE_PERMISSIONS) && !user_can($pdo, $uid, MODULE_PERMISSIONS[$__script])) {
+            // No dashboard for this role: open the first page it can use instead of a dead end
+            if ($__script === 'dashboard.php') {
+                foreach (['bookings', 'restaurant', 'kitchen', 'rooms', 'maintenance', 'finance', 'accounting', 'inventory', 'procurement', 'hrms', 'profile'] as $page) {
+                    $perm = MODULE_PERMISSIONS[$page . '.php'];
+                    if ($perm === null || user_can($pdo, $uid, $perm)) { header("Location: $page"); exit; }
+                }
+            }
             guard_access_denied_page();
         }
     } elseif (!$is_public_api) {
@@ -132,6 +139,11 @@ if (!$__is_cli && in_array($__dir, ['modules', 'api'], true)) {
         } elseif (!$uid) guard_deny_json(401, 'Unauthorized: please sign in.');
         elseif (isset(API_PERMISSIONS[$__script]) && !user_can($pdo, $uid, API_PERMISSIONS[$__script])) {
             guard_deny_json(403, 'Forbidden: your role does not allow this action.');
+        }
+        // Shared demo accounts can look around but never change accounts, settings, branding or backups
+        elseif (!empty($_SESSION['is_demo']) && ($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET'
+                && in_array($__script, ['users.php', 'settings.php', 'backup.php', 'branding_upload.php'], true)) {
+            guard_deny_json(403, 'This is a shared demo account, so accounts, settings and backups are read-only.');
         }
     }
 }

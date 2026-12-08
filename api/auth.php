@@ -74,6 +74,10 @@ if ($method === 'POST') {
             exit;
         }
         verify_csrf();
+        if (!empty($_SESSION['is_demo'])) {
+            echo json_encode(['success' => false, 'message' => 'This is a shared demo account, so its profile and password cannot be changed.']);
+            exit;
+        }
 
         $user = $pdo->prepare("SELECT * FROM users WHERE id = ?");
         $user->execute([$uid]);
@@ -140,6 +144,7 @@ if ($method === 'POST') {
             unset($_SESSION['login_failures'], $_SESSION['login_lock_until'], $_SESSION['permissions']);
             $_SESSION['user_id'] = $matched['id'];
             $_SESSION['username'] = $matched['username'];
+            $_SESSION['is_demo'] = strncmp((string)$matched['username'], 'demo.', 5) === 0;
             $_SESSION['last_activity'] = time();
 
             $role = get_user_primary_role($pdo, $matched['id']);
